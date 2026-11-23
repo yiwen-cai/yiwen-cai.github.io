@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Speculative Forcing × CausVid 混合态去噪步的冻结 KV 网格与生命周期</title>
+  <desc id="desc">展示在仅剩 40% active Query 的混合态去噪步中，注意力仍必须读取包含 60% 冻结 KV 的完整 N 行 KV 池；右侧对照仅写 40% active 行的新槽误改导致 60% 读到池复用残留脏字节；底部展示一个 chunk 从 3 个 noisy step 到重组定稿再到全量 clean pass 刷新历史 KV 的生命周期。</desc>
+  <defs>
+    <marker id="b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#141413"/>
+    </marker>
+    <marker id="b-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#788C5D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+
+  <text x="40" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#655F58">01 / SPECULATIVE FORCING × CAUSVID WAN</text>
+  <text x="40" y="74" font-family="Georgia, Songti SC, serif" font-size="26" fill="#141413">40% Active Query，仍必须读取 100% 冻结 KV</text>
+
+  <!-- Left: Query Tensor Grid (10 rows: 4 active, 6 accepted) -->
+  <text x="52" y="118" font-family="Georgia, Songti SC, serif" font-size="17" fill="#141413">Query（本步仅 40% 活跃）</text>
+  <g transform="translate(52, 134)">
+    <rect x="0" y="0" width="120" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="18" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+    <rect x="0" y="36" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+    <rect x="0" y="54" width="120" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="72" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+    <rect x="0" y="90" width="120" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="108" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+    <rect x="0" y="126" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+    <rect x="0" y="144" width="120" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="162" width="120" height="14" rx="2" fill="#EFECE4" stroke="#D8D2C8" stroke-width="1"/>
+  </g>
+  <rect x="52" y="324" width="12" height="12" fill="#D97757"/>
+  <text x="70" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#141413">active（4 行继续去噪）</text>
+  <rect x="52" y="344" width="12" height="12" fill="#EFECE4" stroke="#C8C1B4" stroke-width="1"/>
+  <text x="70" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#655F58">accepted（6 行锁 clean 草稿）</text>
+
+  <!-- Operator symbol -->
+  <text x="234" y="232" font-family="Georgia, serif" font-size="28" fill="#655F58" text-anchor="middle">×</text>
+  <text x="234" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#655F58" text-anchor="middle">Self-Attn</text>
+
+  <!-- Middle: Full N-row Valid Mixed-Age KV -->
+  <text x="292" y="118" font-family="Georgia, Songti SC, serif" font-size="17" fill="#141413">正确：完整 N 行混合态 KV</text>
+  <g transform="translate(292, 134)">
+    <rect x="0" y="0" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="18" width="168" height="14" rx="2" fill="#788C5D"/>
+    <rect x="0" y="36" width="168" height="14" rx="2" fill="#788C5D"/>
+    <rect x="0" y="54" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="72" width="168" height="14" rx="2" fill="#788C5D"/>
+    <rect x="0" y="90" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="108" width="168" height="14" rx="2" fill="#788C5D"/>
+    <rect x="0" y="126" width="168" height="14" rx="2" fill="#788C5D"/>
+    <rect x="0" y="144" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="162" width="168" height="14" rx="2" fill="#788C5D"/>
+  </g>
+  <rect x="292" y="324" width="12" height="12" fill="#D97757"/>
+  <text x="310" y="334" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#141413">本步新写 KV（40%）</text>
+  <rect x="292" y="344" width="12" height="12" fill="#788C5D"/>
+  <text x="310" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#141413">前步冻结 KV（60% · 延寿防回收）</text>
+
+  <!-- Vertical separator -->
+  <line x1="546" y1="110" x2="546" y2="356" stroke="#D8D2C8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Right: Broken Naive Patch -->
+  <text x="580" y="118" font-family="Georgia, Songti SC, serif" font-size="17" fill="#B04A3F">反例：新槽仅写 40% Active 行</text>
+  <g transform="translate(580, 134)">
+    <rect x="0" y="0" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="18" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="0" y="36" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="0" y="54" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="72" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="0" y="90" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="108" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="0" y="126" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="0" y="144" width="168" height="14" rx="2" fill="#D97757"/>
+    <rect x="0" y="162" width="168" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="3 2"/>
+  </g>
+  <text x="766" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#B04A3F" font-weight="600">60% 未写槽位</text>
+  <text x="766" y="198" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#655F58">pool 复用未清零</text>
+  <text x="766" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#655F58">Attention 读到</text>
+  <text x="766" y="238" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#B04A3F">其他版本残留脏字节</text>
+  <text x="766" y="274" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">且 A=1 时还可能</text>
+  <text x="766" y="292" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">静默广播写脏全槽</text>
+
+  <text x="580" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#B04A3F">注：每个 (req, chunk, step, layer) 分配新槽，</text>
+  <text x="580" y="354" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#B04A3F">旧槽释放进入 free 列表后不会保留合法冻结值。</text>
+
+  <!-- Bottom Lifecycle Timeline -->
+  <line x1="40" y1="382" x2="920" y2="382" stroke="#D8D2C8" stroke-width="1.2"/>
+  <text x="40" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#655F58">SINGLE CHUNK LIFECYCLE (3 NOISY + 1 CLEAN)</text>
+
+  <rect x="40" y="424" width="236" height="44" rx="4" fill="#FFFFFF" stroke="#D97757" stroke-width="1.4"/>
+  <text x="158" y="444" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" text-anchor="middle" font-weight="600">s = 0, 1, 2 Noisy 去噪</text>
+  <text x="158" y="461" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">逐步接受 + 冻结 KV 供 active 读</text>
+
+  <line x1="276" y1="446" x2="332" y2="446" stroke="#141413" stroke-width="1.6" marker-end="url(#b-arr)"/>
+
+  <rect x="338" y="424" width="244" height="44" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.4"/>
+  <text x="460" y="444" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" text-anchor="middle" font-weight="600">重组定稿 Chunk（不可逆）</text>
+  <text x="460" y="461" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">锁死 clean 草稿，禁 sampler 覆写</text>
+
+  <line x1="582" y1="446" x2="638" y2="446" stroke="#788C5D" stroke-width="1.6" marker-end="url(#b-arr-g)"/>
+
+  <rect x="644" y="424" width="276" height="44" rx="4" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.4"/>
+  <text x="782" y="444" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" text-anchor="middle" font-weight="600">s = 3 全量 Clean Pass (t = 0)</text>
+  <text x="782" y="461" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">仅为下一 chunk 刷新历史 KV，不回滚输出</text>
+</svg>

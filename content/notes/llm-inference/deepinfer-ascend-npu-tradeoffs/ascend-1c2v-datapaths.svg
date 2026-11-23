@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+  <title id="title">Ascend 950DT 1C2V 双轨片上存储与四条硬件搬运通道</title>
+  <desc id="desc">展示 Ascend 950DT 单个 AI Core 内部 1 个 AIC 矩阵轨（L1、L0A/B、L0C）与 2 个 AIV 向量轨（双 UB 共 512 KiB）之间的 MTE2、MTE1、FixPipe、MTE3 四条异步搬运引擎流向，以及 L0C 不支持原地 rescale 和无 UB 到 L0C 直写通路两条硬件红线。</desc>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#141413"/>
+    </marker>
+    <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#788C5D"/>
+    </marker>
+    <marker id="arr-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D97757"/>
+    </marker>
+    <marker id="arr-stone" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#655F58"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="530" fill="#FAF9F5"/>
+
+  <text x="40" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#655F58">01 / ASCEND 950DT · 1C2V ARCHITECTURE</text>
+  <text x="40" y="74" font-family="Georgia, Songti SC, serif" font-size="26" fill="#141413">双轨片上存储与四条专用搬运通道</text>
+
+  <!-- GM / HBM Column -->
+  <rect x="40" y="114" width="112" height="318" rx="4" fill="#EFECE4" stroke="#C8C1B4" stroke-width="1.2"/>
+  <text x="96" y="256" font-family="Georgia, Songti SC, serif" font-size="20" fill="#141413" text-anchor="middle">GM / HBM</text>
+  <text x="96" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#655F58" text-anchor="middle">片外全局存储</text>
+  <text x="96" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#655F58" text-anchor="middle">BIU 双连续合并</text>
+
+  <!-- AIC Matrix Track Container -->
+  <rect x="252" y="114" width="668" height="142" rx="4" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.2"/>
+  <text x="270" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#788C5D" font-weight="600">AIC · MATRIX TRACK (CUBE CORE)</text>
+
+  <!-- L1 -->
+  <rect x="272" y="156" width="128" height="78" rx="3" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.4"/>
+  <text x="336" y="189" font-family="Georgia, Songti SC, serif" font-size="19" fill="#141413" text-anchor="middle">L1</text>
+  <text x="336" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#655F58" text-anchor="middle">512 KiB (NZ)</text>
+
+  <!-- L0A / L0B -->
+  <rect x="488" y="156" width="136" height="34" rx="3" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.2"/>
+  <text x="556" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#141413" text-anchor="middle">L0A · 64 KiB</text>
+  <rect x="488" y="200" width="136" height="34" rx="3" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.2"/>
+  <text x="556" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#141413" text-anchor="middle">L0B · 64 KiB</text>
+
+  <!-- L0C -->
+  <rect x="722" y="156" width="176" height="78" rx="3" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.6"/>
+  <text x="810" y="185" font-family="Georgia, Songti SC, serif" font-size="19" fill="#141413" text-anchor="middle">L0C</text>
+  <text x="810" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#655F58" text-anchor="middle">256 KiB · FP32</text>
+  <text x="810" y="225" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#B04A3F" text-anchor="middle">× 不支持原地 rescale</text>
+
+  <!-- AIV Vector Track Container -->
+  <rect x="252" y="318" width="668" height="114" rx="4" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.2"/>
+  <text x="270" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#D97757" font-weight="600">2 × AIV · VECTOR / SCALAR TRACK (32B UB HARD ALIGN)</text>
+
+  <!-- AIV-0 UB -->
+  <rect x="272" y="356" width="292" height="58" rx="3" fill="#FDF3EE" stroke="#D97757" stroke-width="1.4"/>
+  <text x="418" y="381" font-family="Georgia, Songti SC, serif" font-size="16" fill="#141413" text-anchor="middle">AIV-0 UB · 256 KiB</text>
+  <text x="418" y="402" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">softmax / 反量化 / SIMD ND2NZ / 半数行累加</text>
+
+  <!-- AIV-1 UB -->
+  <rect x="606" y="356" width="292" height="58" rx="3" fill="#FDF3EE" stroke="#D97757" stroke-width="1.4"/>
+  <text x="752" y="381" font-family="Georgia, Songti SC, serif" font-size="16" fill="#141413" text-anchor="middle">AIV-1 UB · 256 KiB</text>
+  <text x="752" y="402" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">双核共 512 KiB 弹性缓冲 · 分摊 MTE2(16/核)</text>
+
+  <!-- MTE2 GM -> L1 -->
+  <line x1="152" y1="195" x2="266" y2="195" stroke="#788C5D" stroke-width="1.8" marker-end="url(#arr-olive)"/>
+  <text x="208" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#788C5D" text-anchor="middle" font-weight="600">MTE2</text>
+  <text x="208" y="211" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58" text-anchor="middle">随路 ND→NZ</text>
+
+  <!-- MTE2 GM -> UB -->
+  <line x1="152" y1="376" x2="266" y2="376" stroke="#788C5D" stroke-width="1.8" marker-end="url(#arr-olive)"/>
+  <text x="208" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#788C5D" text-anchor="middle" font-weight="600">MTE2</text>
+
+  <!-- MTE3 UB -> GM -->
+  <line x1="272" y1="400" x2="158" y2="400" stroke="#D97757" stroke-width="1.8" marker-end="url(#arr-clay)"/>
+  <text x="215" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#D97757" text-anchor="middle" font-weight="600">MTE3 (写回)</text>
+
+  <!-- MTE1 L1 -> L0A/L0B -->
+  <line x1="400" y1="173" x2="482" y2="173" stroke="#141413" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="400" y1="217" x2="482" y2="217" stroke="#141413" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="442" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#141413" text-anchor="middle" font-weight="600">MTE1</text>
+
+  <!-- PIPE_M L0A/L0B -> L0C -->
+  <line x1="624" y1="195" x2="716" y2="195" stroke="#141413" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="670" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#141413" text-anchor="middle">PIPE_M</text>
+  <text x="670" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#655F58" text-anchor="middle">MMAD</text>
+
+  <!-- FixPipe L0C -> AIV UB -->
+  <line x1="810" y1="234" x2="810" y2="350" stroke="#D97757" stroke-width="2" marker-end="url(#arr-clay)"/>
+  <rect x="752" y="274" width="116" height="24" rx="3" fill="#FAF9F5"/>
+  <text x="810" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#D97757" text-anchor="middle" font-weight="600">FixPipe (导出)</text>
+
+  <!-- MTE3 AIV UB -> AIC L1 -->
+  <line x1="336" y1="356" x2="336" y2="240" stroke="#D97757" stroke-width="2" marker-end="url(#arr-clay)"/>
+  <rect x="266" y="274" width="142" height="24" rx="3" fill="#FAF9F5"/>
+  <text x="337" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#D97757" text-anchor="middle" font-weight="600">MTE3 (S / 稀疏 NZ)</text>
+
+  <!-- Forbidden UB -> L0C direct write -->
+  <line x1="646" y1="356" x2="736" y2="240" stroke="#B04A3F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="520" y="272" width="212" height="32" rx="3" fill="#FAF9F5" stroke="#E8C7C3" stroke-width="1"/>
+  <text x="626" y="286" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#B04A3F" text-anchor="middle" font-weight="600">× 无 UB→L0C 直写通路</text>
+  <text x="626" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#B04A3F" text-anchor="middle">绕 L1 乘 FP32 单位阵 ≈ 8192 cyc</text>
+
+  <!-- FixPipe kDirectStore dashed bypass to GM (top rail) -->
+  <path d="M 852 156 L 852 94 L 96 94 L 96 108" fill="none" stroke="#655F58" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr-stone)"/>
+  <rect x="412" y="83" width="388" height="20" fill="#FAF9F5"/>
+  <text x="606" y="97" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58" text-anchor="middle">FixPipe kDirectStore 直写 GM（仅单波 / 无向量 epilogue）</text>
+
+  <!-- Footer legend -->
+  <line x1="40" y1="458" x2="920" y2="458" stroke="#D8D2C8" stroke-width="1"/>
+  <rect x="40" y="476" width="12" height="12" fill="#788C5D"/>
+  <text x="60" y="487" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413">入片通道（MTE2 唯一入片口 · MTE1 喂阵列）</text>
+  <rect x="355" y="476" width="12" height="12" fill="#D97757"/>
+  <text x="375" y="487" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413">出片与跨核通道（FixPipe 出 L0C · MTE3 出 UB）</text>
+  <rect x="692" y="476" width="12" height="12" fill="#B04A3F"/>
+  <text x="712" y="487" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413">不可越过的硬件硬边界</text>
+  <text x="40" y="514" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">注：容量锚定 Ascend 950DT（32 AI Cores = 32 AIC + 64 AIV）；单条硬件 PIPE 严格顺序执行，无 GPU 多驻留 Warp 切换掩盖机制。</text>
+</svg>
