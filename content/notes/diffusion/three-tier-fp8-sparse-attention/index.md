@@ -10,7 +10,7 @@ showTableOfContents = true
 
 {{< katex >}}
 
-> 在实时分块因果视频扩散渲染器（如 [Zing-1.0](https://arxiv.org/abs/2611.27336) / [Zing-0.5](https://arxiv.org/abs/2609.17909) 对应的 50 层、56 Heads、$D=128$、滑窗 25k–70k tokens 架构）里，注意力层的算力与 KV 显存同时逼近硬件天花板。直觉上大家总想用“Top-K 稀疏 + FP8 量化”一招制敌，但真落到长时推演与 Hopper SM90 内核上，三条捷径都会撞墙：
+> 本文是我在 **Loopit** 公司与 **Zing 团队** 实时世界模型推理工程中的一部分，服务于团队发布的 [Zing-1.0](https://arxiv.org/abs/2611.27336) 实时分块因果视频扩散渲染器（50 层、56 Heads、$D=128$、滑窗 25k–70k tokens）。在这个量级下，注意力层的算力与 KV 显存同时逼近硬件天花板。直觉上大家总想用“Top-K 稀疏 + FP8 量化”一招制敌，但真落到长时推演与 Hopper SM90 内核上，三条捷径都会撞墙：
 >
 > 1. **硬丢弃（Hard Top-K）**：砍掉 75% 历史块后，Softmax 分母缺失长尾质量，视频背景整体亮度漂移；
 > 2. **直接全 FP8 + 滑窗重旋**：块内直流偏置吃光 E4M3 尾数位宽；滑窗反复反量化重旋 RoPE，带宽与误差双失控；
@@ -24,7 +24,7 @@ showTableOfContents = true
 
 ## 一、全局图景：把“硬删减”改写成“多分辨率低通逼近”
 
-传统块稀疏注意力（如 [SpargeAttn](https://arxiv.org/abs/2502.18137)、[SVG](https://arxiv.org/abs/2502.01776)、[Radial Attention](https://arxiv.org/abs/2506.19852) 等）多把历史 KV 池当成“保留或丢弃”的二分类问题。但在视频潜空间中，历史特征是带强烈时空局部性的多频信号——远景天空、静态墙面单 token 权重很低，但成千上万个弱 token 汇聚在一起仍决定着 Softmax 分母质量与全局色彩基调。受 [Triage (TriTile)](https://arxiv.org/abs/2610.35706) 的三档近似思想以及 [PISA](https://arxiv.org/abs/2602.01077) / [SLA](https://arxiv.org/abs/2509.24006) 保留长尾质量思路的启发，我们在 Hopper FP8 流式渲染场景中将其收敛为一套全 FP8 统一内核。
+传统块稀疏注意力（如 [SpargeAttn](https://arxiv.org/abs/2502.18137)、[SVG](https://arxiv.org/abs/2502.01776)、[Radial Attention](https://arxiv.org/abs/2506.19852) 等）多把历史 KV 池当成“保留或丢弃”的二分类问题。但在视频潜空间中，历史特征是带强烈时空局部性的多频信号——远景天空、静态墙面单 token 权重很低，但成千上万个弱 token 汇聚在一起仍决定着 Softmax 分母质量与全局色彩基调。受 [Triage (TriTile)](https://arxiv.org/abs/2610.35706) 的三档近似思想以及 [PISA](https://arxiv.org/abs/2602.01077) / [SLA](https://arxiv.org/abs/2509.24006) 保留长尾质量思路的启发，我在 Hopper FP8 流式渲染场景中将其收敛为一套全 FP8 统一内核。
 
 **3-Tier 的核心原则很朴素：永不丢弃任何历史块，而是按信息复杂度把候选历史池 $[0, M_{\text{cand}})$ 完备、互斥地分配到三种分辨率上，并在同一个 [Online Softmax](https://arxiv.org/abs/1805.02867) 主循环内统一归约。**
 
@@ -185,8 +185,7 @@ $$\tau_{\text{total}} = \tau_{\text{between}} + \tau_{\text{within}}, \qquad \al
 ## 参考文献与技术报告
 
 ### 技术报告与硬件规范
-- [Zing-1.0: A Playable World System Built on Controllable Rendering](https://arxiv.org/abs/2611.27336) — Zing Team, 2026（可交互世界系统与分块因果流式视频渲染器技术报告）
-- [Zing-0.5: Toward Playable Worlds with Real-Time Joint Action and Text Control](https://arxiv.org/abs/2609.17909) — Zing Team, 2026（实时联合动作与文本控制的自回归世界模型技术报告）
+- [Zing-1.0: A Playable World System Built on Controllable Rendering](https://arxiv.org/abs/2611.27336) — Zing Team (Loopit), 2026（可交互世界系统与分块因果流式视频渲染器技术报告）
 - [NVIDIA H100 Tensor Core GPU Architecture Whitepaper](https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c) — NVIDIA, 2022（Hopper SM90 架构、TMA、WGMMA 与 H100 SXM5 算力/带宽规范）
 - [NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html) & [CUTLASS / CuTe DSL Docs](https://docs.nvidia.com/cutlass/latest/) — NVIDIA（`wgmma.mma_async`、异步代理与 CuTe 布局代数官方文档）
 - [FP8 Formats for Deep Learning](https://arxiv.org/abs/2209.05433) — Micikevicius et al., 2022（FP8 E4M3 / E5M2 标准数值格式）
