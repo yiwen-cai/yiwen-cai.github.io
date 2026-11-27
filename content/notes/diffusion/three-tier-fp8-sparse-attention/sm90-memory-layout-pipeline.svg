@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">每块 18.24 KB 压缩显存账本与 Hopper SM90 零转置流水线</title>
+  <desc id="desc">上半部分以比例条对比 48.0 KB、32.8 KB 与 18.24 KB 每块显存占用；下半部分用矩阵连续方向图示展示 K 行主序与 V 列主序直喂 Hopper QGMMA.E4M3、1WG/2WG 流水线及零重捕获 CUDA Graph。</desc>
+
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#655F58"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="470" fill="#FAF9F5"/>
+
+  <text x="40" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#655F58">02 / MEMORY LEDGER &amp; HOPPER SM90 CO-DESIGN</text>
+  <text x="40" y="64" font-family="Georgia, Songti SC, serif" font-size="24" fill="#141413">每块 18.24 KB 显存账本与 SM90 零转置流水线</text>
+
+  <!-- Section A: Byte-exact Memory Ledger -->
+  <text x="40" y="98" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#141413" font-weight="600">A. 单 Block (64 Tokens) × 单 Head (D=128) 常驻显存</text>
+
+  <!-- Bar 1: 48.0 KB -->
+  <text x="40" y="130" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">多级 BF16 备份</text>
+  <rect x="164" y="112" width="672" height="26" rx="4" fill="#EFECE4" stroke="#B04A3F" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="500" y="129" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#B04A3F" text-anchor="middle">48.0 KB / blk</text>
+
+  <!-- Bar 2: 32.8 KB -->
+  <text x="40" y="166" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413">标准单份 BF16</text>
+  <rect x="164" y="148" width="229" height="26" rx="3" fill="#655F58"/>
+  <text x="278" y="165" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#FFFFFF" text-anchor="middle">K · 16.4 KB</text>
+  <rect x="395" y="148" width="229" height="26" rx="3" fill="#8C857B"/>
+  <text x="509" y="165" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#FFFFFF" text-anchor="middle">V · 16.4 KB</text>
+  <text x="636" y="165" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#655F58">32.8 KB</text>
+
+  <!-- Bar 3: 18.24 KB -->
+  <text x="40" y="203" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#3D4E2B" font-weight="600">3-Tier 压缩 KV</text>
+  <rect x="164" y="185" width="115" height="28" rx="3" fill="#788C5D"/>
+  <text x="221" y="203" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#FFFFFF" text-anchor="middle">k_res 8.2K</text>
+  <rect x="281" y="185" width="115" height="28" rx="3" fill="#4B6E8C"/>
+  <text x="338" y="203" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#FFFFFF" text-anchor="middle">v_res 8.2K</text>
+  <rect x="398" y="185" width="26" height="28" rx="3" fill="#D97757"/>
+  <text x="436" y="203" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#3D4E2B" font-weight="600">18.24 KB（摘要仅 1.86 KB） · 省 −44.3% / −62.0%</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="230" x2="920" y2="230" stroke="#D8D2C8" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Section B: SM90 Hardware Co-Design (Visual First) -->
+  <text x="40" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#141413" font-weight="600">B. Hopper SM90 三项核心工程协同</text>
+
+  <!-- Card 1: Zero-transpose memory layout with stripe direction icons -->
+  <rect x="40" y="276" width="280" height="172" rx="8" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.3"/>
+  <text x="56" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4B6E8C" font-weight="600">1. K-Major 零转置布局</text>
+
+  <!-- K row-major graphic -->
+  <g transform="translate(56, 314)">
+    <rect x="0" y="0" width="66" height="44" rx="4" fill="#F2F6EE" stroke="#788C5D" stroke-width="1.2"/>
+    <line x1="8" y1="11" x2="58" y2="11" stroke="#788C5D" stroke-width="2.2"/>
+    <line x1="8" y1="22" x2="58" y2="22" stroke="#788C5D" stroke-width="2.2"/>
+    <line x1="8" y1="33" x2="58" y2="33" stroke="#788C5D" stroke-width="2.2"/>
+  </g>
+  <text x="134" y="332" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#141413" font-weight="600">k_res [64, 128]</text>
+  <text x="134" y="350" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#3D4E2B">沿 D 连续 → QKᵀ 直喂</text>
+
+  <!-- V col-major graphic -->
+  <g transform="translate(56, 372)">
+    <rect x="0" y="0" width="66" height="44" rx="4" fill="#EFF4F8" stroke="#4B6E8C" stroke-width="1.2"/>
+    <line x1="14" y1="7" x2="14" y2="37" stroke="#4B6E8C" stroke-width="2.2"/>
+    <line x1="27" y1="7" x2="27" y2="37" stroke="#4B6E8C" stroke-width="2.2"/>
+    <line x1="40" y1="7" x2="40" y2="37" stroke="#4B6E8C" stroke-width="2.2"/>
+    <line x1="53" y1="7" x2="53" y2="37" stroke="#4B6E8C" stroke-width="2.2"/>
+  </g>
+  <text x="134" y="390" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#141413" font-weight="600">v_res [128, 64]</text>
+  <text x="134" y="408" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2E4C66">V_colmajor → PV 免转置</text>
+
+  <text x="56" y="436" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#655F58">直喂 QGMMA.E4M3 · 0 HGMMA</text>
+
+  <!-- Arrow -->
+  <line x1="320" y1="362" x2="346" y2="362" stroke="#655F58" stroke-width="1.6" marker-end="url(#arr-m)"/>
+
+  <!-- Card 2: Warp-Specialized TMA & Dual Engine -->
+  <rect x="350" y="276" width="270" height="172" rx="8" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.3"/>
+  <text x="366" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#D97757" font-weight="600">2. Warp-Specialized 流水线</text>
+
+  <rect x="366" y="314" width="238" height="36" rx="5" fill="#FAF2EE" stroke="#D97757" stroke-width="1.1"/>
+  <text x="485" y="336" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#A64B2A" text-anchor="middle" font-weight="600">Producer · TMA 异步预取</text>
+
+  <rect x="366" y="362" width="114" height="44" rx="5" fill="#F2F6EE" stroke="#788C5D" stroke-width="1.1"/>
+  <text x="423" y="381" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3D4E2B" text-anchor="middle" font-weight="600">1WG 引擎</text>
+  <text x="423" y="397" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#655F58" text-anchor="middle">三档稀疏</text>
+
+  <rect x="490" y="362" width="114" height="44" rx="5" fill="#EFF4F8" stroke="#4B6E8C" stroke-width="1.1"/>
+  <text x="547" y="381" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#2E4C66" text-anchor="middle" font-weight="600">2WG 乒乓</text>
+  <text x="547" y="397" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#655F58" text-anchor="middle">100% Refine</text>
+
+  <text x="485" y="436" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B04A3F" text-anchor="middle" font-weight="600">REG:128 · STACK:0 · 0 Spill</text>
+
+  <!-- Arrow -->
+  <line x1="620" y1="362" x2="646" y2="362" stroke="#655F58" stroke-width="1.6" marker-end="url(#arr-m)"/>
+
+  <!-- Card 3: Zero-Recapture Graph & Wavefront -->
+  <rect x="650" y="276" width="270" height="172" rx="8" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.3"/>
+  <text x="666" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#788C5D" font-weight="600">3. 零税运行与原地压缩</text>
+
+  <rect x="666" y="314" width="238" height="48" rx="5" fill="#F5F2EA" stroke="#C8C1B4" stroke-width="1"/>
+  <text x="680" y="334" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#141413" font-weight="600">sparse_meta (32-int)</text>
+  <text x="680" y="352" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58">跨滑窗 0 重捕获 · Graph 误差 0.0</text>
+
+  <rect x="666" y="374" width="238" height="48" rx="5" fill="#F2F6EE" stroke="#788C5D" stroke-width="1"/>
+  <text x="680" y="394" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3D4E2B" font-weight="600">Wavefront (dst &lt; src)</text>
+  <text x="680" y="412" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58">原地并发紧凑 · 0 临时拷贝缓冲</text>
+
+  <text x="785" y="438" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#655F58" text-anchor="middle">稳态 0 cudaMalloc · 0 Host Sync</text>
+</svg>

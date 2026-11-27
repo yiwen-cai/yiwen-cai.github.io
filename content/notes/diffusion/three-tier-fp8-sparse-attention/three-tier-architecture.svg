@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="455" viewBox="0 0 960 455" role="img" aria-labelledby="title desc">
+  <title id="title">3-Tier 全 FP8 稀疏注意力：多分辨率逼近流水线</title>
+  <desc id="desc">精简图示：从 2D 空间切块与单一价格 π 无排序分拣出发，将历史候选块按 25.7% Refine（8x8 精细点）、23.3% Skim（2x2 象限均值）与 51.0% Skip（1x1 虚拟均值）完备互斥地送入同一 Online Softmax 主循环。</desc>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#655F58"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#788C5D"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97757"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4B6E8C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="455" fill="#FAF9F5"/>
+
+  <!-- Header -->
+  <text x="40" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#655F58">01 / THREE-TIER MULTIRESOLUTION APPROXIMATION</text>
+  <text x="40" y="64" font-family="Georgia, Songti SC, serif" font-size="24" fill="#141413">不丢弃任何历史块：按信息密度分三档分辨率</text>
+
+  <!-- Top Row: 3 compact cards -->
+  <!-- Box 1: 2D Spatial Tile -->
+  <rect x="40" y="88" width="224" height="106" rx="8" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.3"/>
+  <text x="56" y="111" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#141413" font-weight="600">1. 2D 空间切块</text>
+  <!-- 2x2 Quadrant Icon -->
+  <rect x="56" y="124" width="28" height="24" rx="2" fill="#E8EFE0" stroke="#788C5D" stroke-width="1"/>
+  <rect x="88" y="124" width="28" height="24" rx="2" fill="#E8EFE0" stroke="#788C5D" stroke-width="1"/>
+  <rect x="56" y="152" width="28" height="24" rx="2" fill="#E8EFE0" stroke="#788C5D" stroke-width="1"/>
+  <rect x="88" y="152" width="28" height="24" rx="2" fill="#F6ECE6" stroke="#D97757" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="130" y="141" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#141413" font-weight="600">64 tokens / 块</text>
+  <text x="130" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#655F58">4×16 象限子块</text>
+  <text x="130" y="177" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#B04A3F">尾块按 N_b 掩码</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="264" y1="141" x2="296" y2="141" stroke="#655F58" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Box 2: Single-Router -->
+  <rect x="300" y="88" width="240" height="106" rx="8" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.3"/>
+  <text x="316" y="111" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#141413" font-weight="600">2. Single-Router 无排序分拣</text>
+  <text x="316" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413">全方差分解 + 边际价格 π 二分</text>
+  <rect x="316" y="148" width="100" height="24" rx="12" fill="#F2F6EE" stroke="#788C5D" stroke-width="1"/>
+  <text x="366" y="164" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#3D4E2B" text-anchor="middle">旁路 torch.topk</text>
+  <rect x="424" y="148" width="102" height="24" rx="12" fill="#FAF2EE" stroke="#D97757" stroke-width="1"/>
+  <text x="475" y="164" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#A64B2A" text-anchor="middle">后续步 0ms 复用</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="540" y1="141" x2="572" y2="141" stroke="#655F58" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Box 3: Partition Ratio -->
+  <rect x="576" y="88" width="344" height="106" rx="8" fill="#F5F2EA" stroke="#C8C1B4" stroke-width="1.3"/>
+  <text x="594" y="111" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#141413" font-weight="600">3. 完备互斥三档（稳态实测占比）</text>
+  <rect x="594" y="126" width="80" height="30" rx="3" fill="#788C5D"/>
+  <text x="634" y="145" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">25.7%</text>
+  <rect x="678" y="126" width="72" height="30" rx="3" fill="#D97757"/>
+  <text x="714" y="145" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">23.3%</text>
+  <rect x="754" y="126" width="148" height="30" rx="3" fill="#4B6E8C"/>
+  <text x="828" y="145" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">51.0%（保底）</text>
+  <text x="634" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#3D4E2B" text-anchor="middle">Refine</text>
+  <text x="714" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#A64B2A" text-anchor="middle">Skim</text>
+  <text x="828" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2E4C66" text-anchor="middle">Skip · 永不丢弃</text>
+
+  <!-- Clean distribution bus -->
+  <line x1="748" y1="194" x2="748" y2="212" stroke="#C8C1B4" stroke-width="1.3"/>
+  <line x1="184" y1="212" x2="776" y2="212" stroke="#C8C1B4" stroke-width="1.3"/>
+  <line x1="184" y1="212" x2="184" y2="232" stroke="#788C5D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="480" y1="212" x2="480" y2="232" stroke="#D97757" stroke-width="1.8" marker-end="url(#arr-terra)"/>
+  <line x1="776" y1="212" x2="776" y2="232" stroke="#4B6E8C" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Middle Row: 3 visual-first resolution cards -->
+  <!-- Card 1: Refine (8x8 fine grid) -->
+  <rect x="40" y="236" width="280" height="132" rx="8" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.8"/>
+  <rect x="40" y="236" width="280" height="30" rx="6" fill="#788C5D"/>
+  <text x="180" y="256" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600">REFINE · 64 点 / 块（1× 全细节）</text>
+  <!-- 4x4 representative dense micro-grid icon -->
+  <g transform="translate(58, 282)">
+    <rect x="0" y="0" width="14" height="14" rx="2" fill="#5A6F40"/>
+    <rect x="17" y="0" width="14" height="14" rx="2" fill="#8EA373"/>
+    <rect x="34" y="0" width="14" height="14" rx="2" fill="#C4D4B0"/>
+    <rect x="51" y="0" width="14" height="14" rx="2" fill="#6C8251"/>
+    <rect x="0" y="17" width="14" height="14" rx="2" fill="#B5C79F"/>
+    <rect x="17" y="17" width="14" height="14" rx="2" fill="#4B5E35"/>
+    <rect x="34" y="17" width="14" height="14" rx="2" fill="#788C5D"/>
+    <rect x="51" y="17" width="14" height="14" rx="2" fill="#DCE5D0"/>
+    <rect x="0" y="34" width="14" height="14" rx="2" fill="#788C5D"/>
+    <rect x="17" y="34" width="14" height="14" rx="2" fill="#A5B88D"/>
+    <rect x="34" y="34" width="14" height="14" rx="2" fill="#506438"/>
+    <rect x="51" y="34" width="14" height="14" rx="2" fill="#8EA373"/>
+    <rect x="0" y="51" width="14" height="14" rx="2" fill="#CFE0BC"/>
+    <rect x="17" y="51" width="14" height="14" rx="2" fill="#6F8554"/>
+    <rect x="34" y="51" width="14" height="14" rx="2" fill="#9BB082"/>
+    <rect x="51" y="51" width="14" height="14" rx="2" fill="#5A6F40"/>
+  </g>
+  <text x="140" y="301" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" font-weight="600">DC (BF16) + 残差 (FP8)</text>
+  <text x="140" y="323" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">高频纹理 / 强关联块</text>
+  <text x="140" y="344" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3D4E2B">Shift 块用逆旋 q_win</text>
+
+  <!-- Card 2: Skim (2x2 quadrant grid) -->
+  <rect x="340" y="236" width="280" height="132" rx="8" fill="#FFFFFF" stroke="#D97757" stroke-width="1.8"/>
+  <rect x="340" y="236" width="280" height="30" rx="6" fill="#D97757"/>
+  <text x="480" y="256" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600">SKIM · 4 点 / 块（16× 压缩）</text>
+  <!-- 2x2 medium-res quadrant icon -->
+  <g transform="translate(358, 282)">
+    <rect x="0" y="0" width="31" height="31" rx="3" fill="#D97757"/>
+    <rect x="34" y="0" width="31" height="31" rx="3" fill="#E8A48C"/>
+    <rect x="0" y="34" width="31" height="31" rx="3" fill="#F0C4B4"/>
+    <rect x="34" y="34" width="31" height="31" rx="3" fill="#C45E3E"/>
+  </g>
+  <text x="440" y="301" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" font-weight="600">4 象限均值 + ln N</text>
+  <text x="440" y="323" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">保留块内中尺度结构</text>
+  <text x="440" y="344" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#A64B2A">16 块凑满 1 WGMMA Tile</text>
+
+  <!-- Card 3: Skip (1x1 virtual mean block) -->
+  <rect x="640" y="236" width="280" height="132" rx="8" fill="#FFFFFF" stroke="#4B6E8C" stroke-width="1.8"/>
+  <rect x="640" y="236" width="280" height="30" rx="6" fill="#4B6E8C"/>
+  <text x="780" y="256" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600">SKIP · 1 点 / 块（64× 压缩）</text>
+  <!-- 1x1 solid virtual mean icon with dashed variance halo -->
+  <g transform="translate(658, 282)">
+    <rect x="-3" y="-3" width="71" height="71" rx="6" fill="none" stroke="#4B6E8C" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <rect x="4" y="4" width="57" height="57" rx="4" fill="#4B6E8C" fill-opacity="0.82"/>
+    <text x="32.5" y="37" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">k̄, v̄</text>
+  </g>
+  <text x="742" y="301" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#141413" font-weight="600">均值 + ln N + Jensen</text>
+  <text x="742" y="323" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#655F58">平坦块守住分母与方差</text>
+  <text x="742" y="344" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#2E4C66">64 块凑满 1 WGMMA Tile</text>
+
+  <!-- Merge arrows -->
+  <line x1="180" y1="368" x2="180" y2="394" stroke="#655F58" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="480" y1="368" x2="480" y2="394" stroke="#655F58" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="780" y1="368" x2="780" y2="394" stroke="#655F58" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+  <!-- Bottom unified Online Softmax bar -->
+  <rect x="40" y="398" width="880" height="40" rx="7" fill="#141413"/>
+  <text x="480" y="423" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#FAF9F5" text-anchor="middle" font-weight="600">统一 Online Softmax 主循环 · 单 Kernel 顺序归约（Refine → Skim → Skip）</text>
+</svg>
