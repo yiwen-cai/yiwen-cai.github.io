@@ -24,9 +24,9 @@ showTaxonomies = false
 ## 实习经历
 
 - **北京踊跃智能（Loopit） · AI Infra 实习生**（2026.10 – 至今）—— 视频生成大模型推理系统与 Algorithm–Infra Co-design
-  - 负责 Zing H3 实时视频生成模型的全 FP8 三档稀疏注意力与常驻压缩 KV 池、SM90 FP8 GEMM / FA4 算子融合调优，以及 Encoder–DiT–Decoder 分离池化部署与整 Chunk CUDA Graph 优化。
+  - 面向 [Zing-1.0（arXiv:2611.27336）](https://arxiv.org/abs/2611.27336) 实时视频扩散模型，负责全 FP8 三档稀疏注意力与压缩 KV 池协同设计（Hopper SM90 CuTe/Triton 零转置内核，见[技术博客](/notes/diffusion/three-tier-fp8-sparse-attention/)），以及编码/去噪/VAE 解码异构分离部署、离线调制查表与序列并行跨滑窗零重捕获 CUDA Graph 优化。
 - **腾讯混元 AI Infra**（2026.07 – 2026.09，实习已结束）—— LLM 推理框架调度与高性能算子优化
-  - 开发 Blackwell 架构 attention / MXFP8 & NVFP4 量化 / 融合类算子，主要开源仓库 [Tencent/hpc-ops](https://github.com/Tencent/hpc-ops)，部分贡献已合入 vLLM main 分支。
+  - 围绕混元旗舰模型 Hy4 与生图模型 HunyuanImage 在线服务参与推理框架调度路径优化与性能瓶颈剖析；面向新一代 Blackwell GPU 开发注意力 Prefill、MoE、NVFP4、W4A8、分组 MXFP8 量化及融合激活量化等算子，参与维护开源算子仓 [Tencent/hpc-ops](https://github.com/Tencent/hpc-ops)，部分贡献已合入 vLLM 主干分支。
 
 ## 研究方向
 
