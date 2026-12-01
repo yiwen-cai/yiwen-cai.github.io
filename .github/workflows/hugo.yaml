@@ -63,19 +63,31 @@ jobs:
         with:
           typst-version: "0.13.1"
 
-      # runner 镜像不带任何中日韩字体，中文简历会整篇回退到 Libertinus 渲染成错误字形
-      - name: Install CJK fonts
+      - name: Prepare resume fonts and PDF checker
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
+          mkdir -p "$RUNNER_TEMP/resume-fonts"
+          # Source Sans 3 3.052R 的静态字库，避免可变字体字重在 Typst 0.13.1 中失效。
+          source_sans_url=https://raw.githubusercontent.com/adobe-fonts/source-sans/ed1808970eb3c7301c9a523bee26473ba0bb62fa/OTF
+          for face in Regular Bold It; do
+            curl -fsSL --retry 3 --max-time 30 -o "$RUNNER_TEMP/resume-fonts/SourceSans3-$face.otf" "$source_sans_url/SourceSans3-$face.otf"
+          done
 
       - name: Compile resume PDFs
         run: |
           mkdir -p static/resume
-          # 字体没装上就直接失败，避免又静默发布一份乱码简历
-          typst fonts | grep -q '^Noto Serif CJK SC$' || { echo "::error::缺少中文字体 Noto Serif CJK SC"; exit 1; }
-          typst compile resume/main.typ static/resume/main.pdf
-          typst compile resume/chinese.typ static/resume/chinese.pdf
+          font_args=(--ignore-system-fonts --font-path /usr/share/fonts/opentype/noto --font-path "$RUNNER_TEMP/resume-fonts")
+          fonts=$(typst fonts "${font_args[@]}")
+          for font in 'Noto Sans CJK SC' 'Source Sans 3'; do
+            grep -Fxq "$font" <<< "$fonts" || { echo "::error::缺少简历字体 $font"; exit 1; }
+          done
+          for resume in main chinese; do
+            pdf="static/resume/$resume.pdf"
+            typst compile "${font_args[@]}" "resume/$resume.typ" "$pdf"
+            pages=$(pdfinfo "$pdf" | awk '/^Pages:/ { print $2 }')
+            [[ "$pages" == 1 ]] || { echo "::error::$pdf 应为一页，实际为 $pages 页"; exit 1; }
+          done
 
       - name: Build with Hugo
         env:

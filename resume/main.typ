@@ -15,8 +15,8 @@
   email: email,
   phone: phone,
   accent-color: "#26428b",
-  // CI runner 上没有 Times New Roman，回退到 Libertinus Serif
-  font: ("Times New Roman", "Libertinus Serif"),
+  // CI 使用 Source Sans 3 静态字库；本机缺字库时回退到 Libertinus Serif。
+  font: ("Source Sans 3", "Libertinus Serif"),
   paper: "us-letter",
   author-position: center,
   personal-info-position: center,
@@ -32,12 +32,12 @@
 ]
 
 #set text(size: 9.8pt)
-#set par(leading: 0.60em, spacing: 0.64em)
+#set par(leading: 0.76em, spacing: 0.64em, justify: false)
 #set list(spacing: 0.44em, body-indent: 0.48em)
 #show heading.where(level: 2): it => block(above: 0.90em, below: 0.46em, sticky: true)[
   #set text(fill: rgb("#26428b"), size: 1.06em, weight: "bold")
   #smallcaps(it.body)
-  #v(-0.55em)
+  #v(-0.85em)
   #line(length: 100%, stroke: 0.85pt)
 ]
 
@@ -69,6 +69,7 @@
 - *Full-FP8 Three-Tier Sparse Attention & Compressed KV Pool (Co-design)*: Designed Refine / Skim / Skip sparse attention (2D spatial tiling, sort-free total-variance routing, 3D RoPE orthogonal-adjoint zero-rerotation) and a compressed KV pool (*44.3%* memory savings vs. standard BF16, *62.0%* vs. multi-granularity BF16) for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0 (arXiv:2611.27336)]\; implemented zero-transpose Hopper SM90 CuTe/Triton kernels with zero register spills, speeding up steady-state full-window attention *1.57x–1.63x* vs. BF16 Dense and *1.46x–1.85x* vs. Triton (cosine *>0.9999*, #link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[Tech Blog])
 - *Disaggregated Streaming Serving & CUDA Graphs*: Disaggregated encoding, denoising, and VAE decoding across GPUs (*+7.3%* steady-state throughput, *-7.3%* denoiser chunk latency); combined offline modulation tables (freeing \~#strong[24 GiB] weight memory/GPU), sliding-window addressing, and pool draining for *zero-recapture, zero-error* CUDA Graph replay under SP
 
+#v(4pt)
 #work(
   title: "AI Infra Intern (LLM Inference Scheduling & High-Performance Kernels)",
   location: "Beijing, China",
@@ -88,12 +89,14 @@
 - *Full-Duplex Speech Async Speculative Overlap (PR \#3782)*: Eliminated dual-stream WAW races in multi-stage speech pipelines via per-request deques, stream-sync hooks, and retraction cleanup while removing sync fallback; achieved *1.25x–1.46x* E2E speedup on H100 (p95 *16.7%–39.0%* lower) and fixed text throughput regressions
 - *Dual-AR Speech Lossless Speculation Falsification (Roadmap P3.6, Adopted by Maintainers)*: Profiled Qwen3-TTS bottlenecks (dual-AR *>85%*) and trained lightweight inner/outer drafters, proving a dual-dimension *No-Go* verdict from deep residual entropy (*>5.2 bits*) and cross-frame causal locks
 
+#v(4pt)
 #generic-one-by-two(
   left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*: Hy-Nomas Streaming Video Inference (PR \#10246 Merged) · _Inference Systems & Compilation_],
   right: [Nov 2026],
 )
 - Hoisted attention plans and RoPE caches out of the streaming video DiT loop to step scope to remove sync stalls, and isolated dynamic KV boundaries for `torch.compile` regional compilation; reduced SP1 / SP2 denoising latency by *20.8% / 12.1%* on H100
 
+#v(4pt)
 #generic-one-by-two(
   left: [*10th Huawei ICT Competition China Finals* (Huawei) · _National 1st Prize & Best Operator Migration Award_],
   right: [Apr 2026],

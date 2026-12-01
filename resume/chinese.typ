@@ -15,9 +15,8 @@
   email: email,
   phone: phone,
   accent-color: "#26428b",
-  // 按 glyph 逐个回退：西文走 Libertinus Serif（typst 内置，CI 与本机都有），
-  // 中文走 Noto Serif CJK SC（CI 由 fonts-noto-cjk 提供），Songti SC 兜住本机 macOS 预览。
-  font: ("Libertinus Serif", "Noto Serif CJK SC", "Songti SC"),
+  // CI 由 fonts-noto-cjk 提供思源黑体；本机缺字库时用苹方预览。
+  font: ("Noto Sans CJK SC", "PingFang SC"),
   paper: "us-letter",
   author-position: center,
   personal-info-position: center,
@@ -33,7 +32,7 @@
 ]
 
 #set text(size: 10pt)
-#set par(leading: 0.64em, spacing: 0.70em)
+#set par(leading: 0.80em, spacing: 0.70em)
 #set list(spacing: 0.48em, body-indent: 0.48em)
 #show heading.where(level: 2): it => block(above: 0.96em, below: 0.50em, sticky: true)[
   #set text(fill: rgb("#26428b"), size: 1.06em, weight: "bold")
@@ -70,6 +69,7 @@
 - *全 FP8 三档稀疏注意力与压缩 KV 池（Co-design）*: 面向 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0（arXiv:2611.27336）] 实时视频扩散模型，提出 Refine / Skim / Skip 三档稀疏注意力（2D 分块、全方差无排序路由、3D RoPE 正交伴随零重旋）与压缩 KV 池（显存较标准 BF16 省 *44.3%*、较多粒度方案省 *62.0%*）；Hopper SM90 零转置 CuTe/Triton 内核零寄存器溢出，稳态算子较 BF16 Dense 提速 *1.57x–1.63x*、较 Triton 提速 *1.46x–1.85x*（余弦 *>0.9999*，#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[技术博客]）
 - *流式推理系统解耦与 CUDA Graph*: 推进编码、去噪与 VAE 解码的多 GPU 异构分离部署并卸载后处理，稳态吞吐提升 *7.3%*、去噪主干块耗时降低 *7.3%*；结合离线调制查表（单卡释放约 #strong[24 GiB] 调制权重显存）、设备端滑窗元数据寻址与分代图池排空策略，实现序列并行跨滑窗#strong[零重捕获、零误差] CUDA Graph 稳定重放
 
+#v(4pt)
 #work(
   title: "AI Infra 实习生（LLM 推理框架调度与高性能算子优化）",
   location: "北京，中国",
@@ -89,12 +89,14 @@
 - *全双工语音异步投机重叠（PR \#3782）*: 以请求级双端队列、流同步钩子与撤回清理消除多阶段流水线双流重叠覆写竞态，移除同步回退；H100 中低并发语音生成端到端提速 *1.25x–1.46x*（p95 降 *16.7%–39.0%*），消除文本吞吐倒退
 - *双层自回归语音无损投机证伪（Roadmap P3.6，获 Maintainer 采纳）*: 剖析 Qwen3-TTS 瓶颈（双层 AR 占 *>85%*）并训练内外两路轻量草稿器，从残差码本高熵（*>5.2 bits*）与跨帧因果锁双维度确立无损投机 *No-Go* 定论
 
+#v(4pt)
 #generic-one-by-two(
   left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*：Hy-Nomas 流式视频推理优化（PR \#10246 已合入）· _推理系统与编译优化_],
   right: [Nov 2026],
 )
 - 将流式视频 DiT 层循环内重复构造的注意力计划与 RoPE 缓存提升至步级复用消除同步阻塞，隔离动态 KV 边界接入 `torch.compile` 区域编译；H100 微基准使 SP1 / SP2 去噪步延迟分别降低 *20.8% / 12.1%*
 
+#v(4pt)
 #generic-one-by-two(
   left: [*第十届华为 ICT 大赛全国总决赛挑战赛*（华为）· _全国一等奖 & 最高算子迁移优化奖_],
   right: [Apr 2026],
