@@ -66,8 +66,8 @@
   company: "北京踊跃智能（Loopit）",
   dates: dates-helper(start-date: "Oct 2026", end-date: "Present"),
 )
-- *全 FP8 三档稀疏注意力与压缩 KV 池（Co-design）*: 面向 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0（arXiv:2611.27336）] 实时视频扩散模型，提出 Refine / Skim / Skip 三档稀疏注意力（2D 分块、全方差无排序路由、3D RoPE 正交伴随零重旋）与压缩 KV 池（显存较标准 BF16 省 *44.3%*、较多粒度方案省 *62.0%*）；Hopper SM90 零转置 CuTe/Triton 内核零寄存器溢出，稳态算子较 BF16 Dense 提速 *1.57x–1.63x*、较 Triton 提速 *1.46x–1.85x*（余弦 *>0.9999*，#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[技术博客]）
-- *流式推理系统解耦与 CUDA Graph*: 推进编码、去噪与 VAE 解码的多 GPU 异构分离部署并卸载后处理，稳态吞吐提升 *7.3%*、去噪主干块耗时降低 *7.3%*；结合离线调制查表（单卡释放约 #strong[24 GiB] 调制权重显存）、设备端滑窗元数据寻址与分代图池排空策略，实现序列并行跨滑窗#strong[零重捕获、零误差] CUDA Graph 稳定重放
+- *长程视频注意力与 KV 压缩*: 为降低 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] 长程视频推理的注意力计算与 KV 显存开销，设计三档全 FP8 稀疏注意力与压缩 KV 池，并实现 Hopper 内核。稳态全窗算子较 BF16 稠密基线快 *1.57×–1.63×*；KV 布局核算较标准 BF16 节省 *44.3%*（#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[技术博客]）
+- *流式推理服务与 CUDA Graph*: 推进编码、去噪与 VAE 解码分离部署，并卸载后处理，稳态吞吐提升 *7.3%*；将滑窗元数据寻址移到设备端，使序列并行跨滑窗复用 CUDA Graph，无需重新捕获
 
 #v(4pt)
 #work(
@@ -77,24 +77,24 @@
   dates: dates-helper(start-date: "Jul 2026", end-date: "Sep 2026"),
 )
 - *LLM 与多模态推理框架调度及性能分析*: 围绕混元旗舰模型 *Hy4* 与生图模型 *HunyuanImage* 的在线推理服务，参与推理框架调度路径优化与性能瓶颈剖析，支撑新架构算子在推理引擎中的精度对齐与工程落地
-- *Blackwell 注意力、MoE 与低比特算子研发*: 面向新一代 Blackwell GPU 开发 BF16 分页注意力 Prefill、MoE 核心算子，以及 NVFP4 块级矩阵乘、W4A8、分组 MXFP8 量化与融合激活量化等算子，优化低比特计算与访存效率
+- *多模态 Prefill Attention*: 在 Blackwell 上用 CuTe 实现 BF16 分页 KV 注意力，支持变长图文序列与混合掩码；按查询头分组复用 KV 读取，将中间结果留在寄存器。另开发 MoE、NVFP4/W4A8 GEMM 和 MXFP8 量化算子
 - *开源算子生态交付*: 参与维护开源高性能算子仓 #link("https://github.com/Tencent/hpc-ops")[Tencent/hpc-ops]，推动部分算子与推理优化贡献合入 *vLLM* 主干分支
 
 == 开源贡献与项目经验
 
 #generic-one-by-two(
-  left: [*#link("https://github.com/sgl-project/sglang-omni/pull/3782")[SGLang-Omni]*（PR \#3782 已合入；Issue \#2941 P3.6 / P7.4、\#3583）· _Algorithm–Infra Co-design_],
+  left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*：Hy-Nomas 流式视频推理（PR \#10246 已合入）],
   right: [Nov 2026],
 )
-- *全双工语音异步投机重叠（PR \#3782）*: 以请求级双端队列、流同步钩子与撤回清理消除多阶段流水线双流重叠覆写竞态，移除同步回退；H100 中低并发语音生成端到端提速 *1.25x–1.46x*（p95 降 *16.7%–39.0%*），消除文本吞吐倒退
-- *双层自回归语音无损投机证伪（Roadmap P3.6，获 Maintainer 采纳）*: 剖析 Qwen3-TTS 瓶颈（双层 AR 占 *>85%*）并训练内外两路轻量草稿器，从残差码本高熵（*>5.2 bits*）与跨帧因果锁双维度确立无损投机 *No-Go* 定论
+- 按去噪步复用注意力计划和 RoPE 缓存，隔离动态 KV 以接入区域编译；独立 H100 微基准中，SP1 / SP2 稳态单步去噪延迟分别降低 *20.8% / 12.1%*
 
 #v(4pt)
 #generic-one-by-two(
-  left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*：Hy-Nomas 流式视频推理优化（PR \#10246 已合入）· _推理系统与编译优化_],
+  left: [*#link("https://github.com/sgl-project/sglang-omni/pull/3782")[SGLang-Omni]*：全双工语音推理（PR \#3782 已合入）],
   right: [Nov 2026],
 )
-- 将流式视频 DiT 层循环内重复构造的注意力计划与 RoPE 缓存提升至步级复用消除同步阻塞，隔离动态 KV 边界接入 `torch.compile` 区域编译；H100 微基准使 SP1 / SP2 去噪步延迟分别降低 *20.8% / 12.1%*
+- *全双工语音异步投机解码*: 隔离请求级中间状态并清理撤回请求，消除双流覆写竞态；H100 上 MMSU 语音生成在 2–32 并发下吞吐为基线的 *1.25×–1.40×*，p95 延迟下降 *16.7%–39.0%*
+- *#link("https://github.com/sgl-project/sglang-omni/issues/3583")[Qwen3-TTS 无损投机评估]*：训练并评测两路草稿器，发现内层接受率不足以获得加速，并与维护者确认跨帧依赖阻止外层跳过前向计算
 
 #v(4pt)
 #generic-one-by-two(

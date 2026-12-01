@@ -66,8 +66,8 @@
   company: "Beijing Yongyue Intelligence (Loopit)",
   dates: dates-helper(start-date: "Oct 2026", end-date: "Present"),
 )
-- *Full-FP8 Three-Tier Sparse Attention & Compressed KV Pool (Co-design)*: Designed Refine / Skim / Skip sparse attention (2D spatial tiling, sort-free total-variance routing, 3D RoPE orthogonal-adjoint zero-rerotation) and a compressed KV pool (*44.3%* memory savings vs. standard BF16, *62.0%* vs. multi-granularity BF16) for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0 (arXiv:2611.27336)]\; implemented zero-transpose Hopper SM90 CuTe/Triton kernels with zero register spills, speeding up steady-state full-window attention *1.57x–1.63x* vs. BF16 Dense and *1.46x–1.85x* vs. Triton (cosine *>0.9999*, #link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[Tech Blog])
-- *Disaggregated Streaming Serving & CUDA Graphs*: Disaggregated encoding, denoising, and VAE decoding across GPUs (*+7.3%* steady-state throughput, *-7.3%* denoiser chunk latency); combined offline modulation tables (freeing \~#strong[24 GiB] weight memory/GPU), sliding-window addressing, and pool draining for *zero-recapture, zero-error* CUDA Graph replay under SP
+- *Long-Context Video Attention & KV Compression*: Designed three-tier FP8 sparse attention and a compressed KV cache for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] and implemented the Hopper kernel. Steady-state full-window attention ran *1.57×–1.63×* as fast as dense BF16; the KV layout used *44.3% less memory* by byte count (#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[Technical write-up])
+- *Streaming Serving & CUDA Graphs*: Split encoding, denoising, and VAE decoding across GPUs and offloaded postprocessing, improving steady-state throughput by *7.3%*; moved sliding-window metadata addressing onto the GPU to reuse CUDA Graphs across windows under sequence parallelism without recapture
 
 #v(4pt)
 #work(
@@ -77,24 +77,24 @@
   dates: dates-helper(start-date: "Jul 2026", end-date: "Sep 2026"),
 )
 - *LLM & Multimodal Inference Scheduling*: Optimized scheduling paths and profiled end-to-end runtime bottlenecks for online *Hy4* and *HunyuanImage* serving, supporting numerical parity and production integration of new-architecture operators
-- *Blackwell Attention, MoE & Low-Precision Kernels*: Developed BF16 paged KV attention prefill, MoE kernels, block-wise NVFP4 GEMM, W4A8, group-wise MXFP8, and fused activation-quantization kernels on Blackwell GPUs for compute/memory efficiency
+- *Multimodal Prefill Attention*: Built a Blackwell BF16 paged-KV kernel in CuTe with variable-length image-text sequences and hybrid masks; reused KV reads via GQA packing and kept intermediates in registers. Also developed MoE, NVFP4/W4A8 GEMM, and MXFP8 quantization kernels
 - *Open-Source Operator Ecosystem*: Maintained the high-performance operator repository #link("https://github.com/Tencent/hpc-ops")[Tencent/hpc-ops] and upstreamed selected operator and serving optimizations into the *vLLM* main branch
 
 == Open-Source Contributions & Projects
 
 #generic-one-by-two(
-  left: [*#link("https://github.com/sgl-project/sglang-omni/pull/3782")[SGLang-Omni]* (PR \#3782 Merged; Issues \#2941 P3.6 / P7.4, \#3583) · _Algorithm–Infra Co-design_],
+  left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*: Hy-Nomas Streaming Video Inference (PR \#10246 Merged)],
   right: [Nov 2026],
 )
-- *Full-Duplex Speech Async Speculative Overlap (PR \#3782)*: Eliminated dual-stream WAW races in multi-stage speech pipelines via per-request deques, stream-sync hooks, and retraction cleanup while removing sync fallback; achieved *1.25x–1.46x* E2E speedup on H100 (p95 *16.7%–39.0%* lower) and fixed text throughput regressions
-- *Dual-AR Speech Lossless Speculation Falsification (Roadmap P3.6, Adopted by Maintainers)*: Profiled Qwen3-TTS bottlenecks (dual-AR *>85%*) and trained lightweight inner/outer drafters, proving a dual-dimension *No-Go* verdict from deep residual entropy (*>5.2 bits*) and cross-frame causal locks
+- Reused attention plans and RoPE caches across layers and isolated dynamic KV for regional compilation. In separate H100 microbenchmarks, steady-state denoising step latency fell by *20.8% at SP1* and *12.1% at SP2*
 
 #v(4pt)
 #generic-one-by-two(
-  left: [*#link("https://github.com/vllm-project/vllm-omni/pull/10246")[vLLM-Omni]*: Hy-Nomas Streaming Video Inference (PR \#10246 Merged) · _Inference Systems & Compilation_],
+  left: [*#link("https://github.com/sgl-project/sglang-omni/pull/3782")[SGLang-Omni]*: Full-Duplex Speech Inference (PR \#3782 Merged)],
   right: [Nov 2026],
 )
-- Hoisted attention plans and RoPE caches out of the streaming video DiT loop to step scope to remove sync stalls, and isolated dynamic KV boundaries for `torch.compile` regional compilation; reduced SP1 / SP2 denoising latency by *20.8% / 12.1%* on H100
+- *Async Speculative Decoding for Speech*: Fixed cross-stream write races through per-request state isolation and retraction cleanup. On H100, MMSU speech throughput reached *1.25×–1.40×* baseline at concurrency 2–32, with *16.7%–39.0%* lower p95 latency
+- *#link("https://github.com/sgl-project/sglang-omni/issues/3583")[Qwen3-TTS Lossless Speculation]*: Trained and tested two drafters; found insufficient inner-loop acceptance for speedup and confirmed with maintainers that cross-frame dependencies prevented skipping outer-loop forward passes
 
 #v(4pt)
 #generic-one-by-two(
