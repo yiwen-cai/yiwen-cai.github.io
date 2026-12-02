@@ -17,6 +17,23 @@
   weight = 30
 
 [[main]]
+  name = "简历"
+  identifier = "resume"
+  weight = 35
+
+[[main]]
+  name = "中文 PDF"
+  parent = "resume"
+  url = "/resume/chinese.pdf"
+  weight = 10
+
+[[main]]
+  name = "English PDF"
+  parent = "resume"
+  url = "/resume/main.pdf"
+  weight = 20
+
+[[main]]
   name = "关于"
   pageRef = "about"
   weight = 40

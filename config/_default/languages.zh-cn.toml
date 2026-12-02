@@ -17,12 +17,13 @@ title = "Yiwen Cai"
 [params.author]
   name = "Yiwen Cai"
   email = "me@yiwencai.com"
-  # image = "img/author.jpg"   # 相对 assets/ 目录，放头像后取消注释
+  image = "img/author.jpg"
   imageQuality = 96
   headline = "GPU 高性能算子 / 大模型训推系统 / Algorithm–Infra Co-design"     # Profile 首页标语
   bio = "北邮计算机硕士在读（ParCIS 实验室）。聚焦算法与硬件之间——CUDA/Triton 高性能算子、大模型训推系统与 Algorithm–Infra Co-design。"   # Profile 首页简介
   links = [
     { github = "https://github.com/yiwen-cai" },
     { zhihu = "https://www.zhihu.com/people/cywww-14/" },
-    { email = "mailto:me@yiwencai.com" }
+    { email = "mailto:me@yiwencai.com" },
+    { rss = "/index.xml" }
   ]
