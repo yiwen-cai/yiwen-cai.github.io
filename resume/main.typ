@@ -2,10 +2,10 @@
 
 #let name = "Cai Yiwen"
 #let location = "Beijing, China"
-#let email = "caiyiwen.cs@foxmail.com"
+#let email = "me@yiwencai.com"
 #let github = "github.com/yiwen-cai"
 #let phone = "(+86) 189-2876-9793"
-#let personal-site = "yiwen-cai.github.io"
+#let personal-site = "yiwencai.com"
 #let zhihu = "zhihu.com/people/cywww-14"
 #let zhihu-url = "https://www.zhihu.com/people/cywww-14/"
 
@@ -66,7 +66,7 @@
   company: "Beijing Yongyue Intelligence (Loopit)",
   dates: dates-helper(start-date: "Oct 2026", end-date: "Present"),
 )
-- *Long-Context Video Attention & KV Compression*: Designed three-tier FP8 sparse attention and a compressed KV cache for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] and implemented the Hopper kernel. Steady-state full-window attention ran *1.57×–1.63×* as fast as dense BF16; the KV layout used *44.3% less memory* by byte count (#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[Technical write-up])
+- *Long-Context Video Attention & KV Compression*: Designed three-tier FP8 sparse attention and a compressed KV cache for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] and implemented the Hopper kernel. Steady-state full-window attention ran *1.57×–1.63×* as fast as dense BF16; the KV layout used *44.3% less memory* by byte count (#link("https://yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/")[Technical write-up])
 - *Streaming Serving & CUDA Graphs*: Split encoding, denoising, and VAE decoding across GPUs and offloaded postprocessing, improving steady-state throughput by *7.3%*; moved sliding-window metadata addressing onto the GPU to reuse CUDA Graphs across windows under sequence parallelism without recapture
 
 #v(4pt)

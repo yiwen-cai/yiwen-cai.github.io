@@ -16,7 +16,7 @@ title = "Yiwen Cai"
 # 作者信息：控制 Profile 首页的头像、标语、简介和社交链接
 [params.author]
   name = "Yiwen Cai"
-  email = "caiyiwen.cs@foxmail.com"
+  email = "me@yiwencai.com"
   # image = "img/author.jpg"   # 相对 assets/ 目录，放头像后取消注释
   imageQuality = 96
   headline = "GPU 高性能算子 / 大模型训推系统 / Algorithm–Infra Co-design"     # Profile 首页标语
@@ -24,5 +24,5 @@ title = "Yiwen Cai"
   links = [
     { github = "https://github.com/yiwen-cai" },
     { zhihu = "https://www.zhihu.com/people/cywww-14/" },
-    { email = "mailto:caiyiwen.cs@foxmail.com" }
+    { email = "mailto:me@yiwencai.com" }
   ]

@@ -2,10 +2,10 @@
 
 #let name = "Cai Yiwen"
 #let location = "Beijing, China"
-#let email = "caiyiwen.cs@foxmail.com"
+#let email = "me@yiwencai.com"
 #let github = "github.com/yiwen-cai"
 #let phone = "(+86) 189-2876-9793"
-#let personal-site = "yiwen-cai.github.io"
+#let personal-site = "yiwencai.com"
 #let zhihu = "zhihu.com/people/cywww-14"
 #let zhihu-url = "https://www.zhihu.com/people/cywww-14/"
 
@@ -69,7 +69,7 @@
 - *Full-FP8 Three-Tier Multi-Resolution Sparse Attention (Algorithm Co-design)*: Proposed Refine / Skim / Skip sparse attention for #link("https://arxiv.org/abs/2611.27336")[Zing-1.0 (arXiv:2611.27336)], combining high-precision block-mean + zero-mean FP8 residual decomposition with virtual-mean second-order Jensen conservation for numerical stability; introduced near-square 2D tiling, sort-free total-variance routing (eliminating global sorting), and zero-rerotation Query inverse-temporal alignment via 3D RoPE $"SO"(2)$ orthogonal adjointness
 - *Self-Contained Compressed KV Pool & Hopper SM90 Kernels (Kernel–System Co-design)*: Built a three-tier compressed KV pool with conflict-free Wavefront in-place eviction compaction (*44.3%* memory savings vs. standard BF16 KV, *62.0%* vs. multi-granularity BF16); implemented zero-transpose pure `QGMMA.E4M3` CuTe / Triton kernels on Hopper SM90 with zero register spills, achieving *1.57x–1.63x* steady-state full-window speedup over BF16 Dense and *1.46x–1.85x* over Triton baselines (cosine *>0.9999*)
 - *Disaggregated Streaming Serving & Zero-Recapture CUDA Graphs*: Engineered multi-GPU heterogeneous disaggregated pooling across encoding, denoising, and VAE decoding to offload decode post-processing and remove backbone stalls (*+7.3%* steady-state throughput, *-7.3%* denoiser chunk latency); eliminated dynamic projection overhead via offline modulation tables (freeing \~#strong[24 GiB] weight memory/GPU) and enabled stable *zero-recapture, zero-error* CUDA Graph replay under sequence parallelism through device-side sliding-window addressing, deferred KV eviction, and generational pool draining
-- *System Profiling & Low-Precision Fusion Co-design*: Delivered Hopper SM90 native FP8 compute routing, fused normalization-modulation-quantization kernels, and FlashAttention SplitKV metadata reuse across the streaming backbone; published an in-depth technical article codifying the algorithm-hardware dual-ledger methodology (#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/])
+- *System Profiling & Low-Precision Fusion Co-design*: Delivered Hopper SM90 native FP8 compute routing, fused normalization-modulation-quantization kernels, and FlashAttention SplitKV metadata reuse across the streaming backbone; published an in-depth technical article codifying the algorithm-hardware dual-ledger methodology (#link("https://yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/")[yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/])
 
 #block(breakable: false)[
 #work(
@@ -116,7 +116,7 @@
 
 #block(breakable: false)[
 #generic-one-by-two(
-  left: [*#link("https://yiwen-cai.github.io")[Public Technical Blog & Cross-Platform Systems Research]* · _First-Principles AI Infra Research_],
+  left: [*#link("https://yiwencai.com")[Public Technical Blog & Cross-Platform Systems Research]* · _First-Principles AI Infra Research_],
   right: dates-helper(start-date: "2025", end-date: "Present"),
 )
 - *Video Diffusion & Low-Precision Sparse Inference*: Authored long-form first-principles articles on the three-tier full-FP8 sparse attention algorithm-hardware dual ledger and streaming video diffusion acceleration ledgers, deriving architectural trade-offs quantitatively from memory bandwidth, register pressure, and numerical bounds

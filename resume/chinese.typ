@@ -2,10 +2,10 @@
 
 #let name = "蔡逸文"
 #let location = "北京，中国"
-#let email = "caiyiwen.cs@foxmail.com"
+#let email = "me@yiwencai.com"
 #let github = "github.com/yiwen-cai"
 #let phone = "(+86) 189-2876-9793"
-#let personal-site = "yiwen-cai.github.io"
+#let personal-site = "yiwencai.com"
 #let zhihu = "zhihu.com/people/cywww-14"
 #let zhihu-url = "https://www.zhihu.com/people/cywww-14/"
 
@@ -66,7 +66,7 @@
   company: "北京踊跃智能（Loopit）",
   dates: dates-helper(start-date: "Oct 2026", end-date: "Present"),
 )
-- *长程视频注意力与 KV 压缩*: 为降低 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] 长程视频推理的注意力计算与 KV 显存开销，设计三档全 FP8 稀疏注意力与压缩 KV 池，并实现 Hopper 内核。稳态全窗算子较 BF16 稠密基线快 *1.57×–1.63×*；KV 布局核算较标准 BF16 节省 *44.3%*（#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[技术博客]）
+- *长程视频注意力与 KV 压缩*: 为降低 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0] 长程视频推理的注意力计算与 KV 显存开销，设计三档全 FP8 稀疏注意力与压缩 KV 池，并实现 Hopper 内核。稳态全窗算子较 BF16 稠密基线快 *1.57×–1.63×*；KV 布局核算较标准 BF16 节省 *44.3%*（#link("https://yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/")[技术博客]）
 - *流式推理服务与 CUDA Graph*: 推进编码、去噪与 VAE 解码分离部署，并卸载后处理，稳态吞吐提升 *7.3%*；将滑窗元数据寻址移到设备端，使序列并行跨滑窗复用 CUDA Graph，无需重新捕获
 
 #v(4pt)

@@ -2,10 +2,10 @@
 
 #let name = "蔡逸文"
 #let location = "北京，中国"
-#let email = "caiyiwen.cs@foxmail.com"
+#let email = "me@yiwencai.com"
 #let github = "github.com/yiwen-cai"
 #let phone = "(+86) 189-2876-9793"
-#let personal-site = "yiwen-cai.github.io"
+#let personal-site = "yiwencai.com"
 #let zhihu = "zhihu.com/people/cywww-14"
 #let zhihu-url = "https://www.zhihu.com/people/cywww-14/"
 
@@ -70,7 +70,7 @@
 - *全 FP8 三档多分辨率稀疏注意力算法（Algorithm Co-design）*: 面向 #link("https://arxiv.org/abs/2611.27336")[Zing-1.0（arXiv:2611.27336）] 实时长程视频扩散模型，提出 Refine / Skim / Skip 三档稀疏注意力，结合高精度块均值 + FP8 零均值残差分解与虚拟均值二阶 Jensen 守恒保障数值稳定；采用 2D 近方阵切块与全方差无排序路由省去全局排序开销，并利用 3D RoPE $"SO"(2)$ 正交伴随性实现滑窗零重旋 Query 逆时间对齐
 - *三档自包含压缩 KV 池与 Hopper SM90 内核（Kernel–System Co-design）*: 构建三档自包含压缩 KV 池与无冲突 Wavefront 原地驱逐压缩，显存较标准 BF16 KV 省 *44.3%*、较多粒度 BF16 方案省 *62.0%*；在 Hopper SM90 落地零转置纯 `QGMMA.E4M3` CuTe / Triton 内核，零寄存器溢出，单卡稳态全窗算子较 BF16 Dense 提速 *1.57x–1.63x*、较 Triton 基线提速 *1.46x–1.85x*（余弦相似度 *>0.9999*）
 - *端到端流式推理系统解耦与零重捕获 CUDA Graph*: 推进编码、去噪与 VAE 解码的多 GPU 异构分离池化部署，将解码与后处理卸载至独立节点消除主干阻塞，稳态吞吐提升 *7.3%*、去噪主干块耗时降低 *7.3%*；以离线调制预计算表消除动态投影开销（单卡释放约 #strong[24 GiB] 调制权重显存），结合设备端滑窗元数据寻址、跨块延迟 KV 淘汰与分代图池排空策略，实现序列并行跨滑窗#strong[零重捕获、零误差] CUDA Graph 稳定重放
-- *系统性能剖析与低比特融合协同*: 围绕流式视频主干完成 Hopper SM90 原生 FP8 计算路由、归一化-调制-量化融合算子与 FlashAttention SplitKV 元数据复用优化，并公开发表技术长文沉淀算法-硬件双账本方法论（#link("https://yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/")[yiwen-cai.github.io/notes/diffusion/three-tier-fp8-sparse-attention/]）
+- *系统性能剖析与低比特融合协同*: 围绕流式视频主干完成 Hopper SM90 原生 FP8 计算路由、归一化-调制-量化融合算子与 FlashAttention SplitKV 元数据复用优化，并公开发表技术长文沉淀算法-硬件双账本方法论（#link("https://yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/")[yiwencai.com/notes/diffusion/three-tier-fp8-sparse-attention/]）
 
 #block(breakable: false)[
 #work(
@@ -117,7 +117,7 @@
 
 #block(breakable: false)[
 #generic-one-by-two(
-  left: [*#link("https://yiwen-cai.github.io")[公开技术博客与跨平台系统研究]*（yiwen-cai.github.io）· _AI Infra 第一性原理研究_],
+  left: [*#link("https://yiwencai.com")[公开技术博客与跨平台系统研究]*（yiwencai.com）· _AI Infra 第一性原理研究_],
   right: dates-helper(start-date: "2025", end-date: "Present"),
 )
 - *视频扩散与低比特稀疏推理专题*: 撰写发布三档全 FP8 稀疏注意力算法-硬件双账本、流式视频扩散加速账本等长文，从物理带宽、寄存器压力与数值守恒界定量推导系统设计取舍
