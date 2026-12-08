@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">EPLB 单层复用镜像四生命线 UML 时序图与双平台搬运通道</title>
+  <desc id="desc">左侧采用四条纵向生命线（Rank A 权重、Mirror A、Mirror B、Rank B 权重）展示单层复用镜像的写入、卡内只读拷贝、跨卡单边读取与 RAW/WAR 两道全组同步栅栏；右侧对照 NVIDIA SM100 GPU IPC 与 Ascend 950DT SHMEM UDMA。</desc>
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#141413"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D97757"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#788C5D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="500" fill="#FAF9F5"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#655F58">02 / EPLB SEQUENCE DIAGRAM &amp; TRANSPORT</text>
+  <text x="28" y="60" font-family="Georgia, Songti SC, serif" font-size="22" fill="#141413">单层复用镜像时序图，与双平台搬运通道</text>
+
+  <!-- ==================== LEFT PANEL: 4-Lifeline UML Sequence Diagram ==================== -->
+  <rect x="28" y="76" width="582" height="404" rx="5" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.2"/>
+  <text x="44" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#655F58">A. 四生命线时序（时间 ↓ · 外侧为权重 W，内侧为复用 1/L 镜像 M）</text>
+
+  <!-- 4 Actor Boxes: x centers = 104, 240, 396, 532 -->
+  <rect x="52" y="108" width="104" height="32" rx="4" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.4"/>
+  <text x="104" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">Rank A (W_A)</text>
+
+  <rect x="190" y="108" width="100" height="32" rx="4" fill="#EFECE4" stroke="#788C5D" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="240" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#788C5D" text-anchor="middle">Mirror A</text>
+
+  <rect x="346" y="108" width="100" height="32" rx="4" fill="#EFECE4" stroke="#D97757" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="396" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#D97757" text-anchor="middle">Mirror B</text>
+
+  <rect x="480" y="108" width="104" height="32" rx="4" fill="#FDF3EE" stroke="#D97757" stroke-width="1.4"/>
+  <text x="532" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">Rank B (W_B)</text>
+
+  <!-- 4 Vertical Lifelines -->
+  <line x1="104" y1="140" x2="104" y2="464" stroke="#9A948A" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="240" y1="140" x2="240" y2="464" stroke="#9A948A" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="396" y1="140" x2="396" y2="464" stroke="#9A948A" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="532" y1="140" x2="532" y2="464" stroke="#9A948A" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+  <!-- Phase 1: Write local weights -> local mirror (A fast, B slower) -->
+  <line x1="104" y1="168" x2="232" y2="168" stroke="#141413" stroke-width="1.7" marker-end="url(#arr-s)"/>
+  <text x="170" y="161" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#141413" text-anchor="middle">写快照 (快)</text>
+
+  <line x1="532" y1="168" x2="404" y2="194" stroke="#141413" stroke-width="1.7" marker-end="url(#arr-s)"/>
+  <text x="466" y="172" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#141413" text-anchor="middle">写快照 (慢)</text>
+
+  <!-- Mirror A / B read-only highlight bars between Barrier 1 and Barrier 2 -->
+  <rect x="235" y="226" width="10" height="158" rx="2" fill="#F2F5EE" stroke="#788C5D" stroke-width="1"/>
+  <rect x="391" y="226" width="10" height="158" rx="2" fill="#FDF3EE" stroke="#D97757" stroke-width="1"/>
+
+  <!-- Barrier 1 -->
+  <line x1="46" y1="214" x2="592" y2="214" stroke="#B04A3F" stroke-width="2" stroke-dasharray="6 3"/>
+  <rect x="242" y="203" width="152" height="22" rx="3" fill="#FBECEB" stroke="#B04A3F" stroke-width="1.1"/>
+  <text x="318" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#B04A3F" text-anchor="middle">栅栏 1 · sync（防 RAW）</text>
+
+  <!-- Phase 2a: Intra-rank copies (read-only Mirror -> local W) -->
+  <line x1="235" y1="248" x2="112" y2="248" stroke="#788C5D" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#arr-o)"/>
+  <text x="172" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#788C5D" text-anchor="middle">卡内只读拷贝</text>
+
+  <line x1="401" y1="248" x2="524" y2="248" stroke="#D97757" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#arr-c)"/>
+  <text x="464" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#D97757" text-anchor="middle">卡内只读拷贝</text>
+
+  <!-- Phase 2b: Cross-rank GET (Mirror B -> Rank A fast; Mirror A -> Rank B slow) -->
+  <line x1="391" y1="274" x2="112" y2="290" stroke="#788C5D" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="318" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#788C5D" text-anchor="middle">GET 远端代表槽</text>
+
+  <!-- Rank A local fill (finishes early!) -->
+  <rect x="98" y="294" width="12" height="24" rx="2" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.1"/>
+  <text x="90" y="310" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" fill="#655F58" text-anchor="end">补重复槽</text>
+
+  <!-- Slow Cross-rank GET: Mirror A -> Rank B (arrives later while A is already waiting) -->
+  <line x1="245" y1="306" x2="524" y2="344" stroke="#D97757" stroke-width="2" marker-end="url(#arr-c)"/>
+  <text x="318" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#D97757" text-anchor="middle">GET 远端代表槽 (慢)</text>
+
+  <!-- Rank A forced wait annotation -->
+  <text x="170" y="362" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#B04A3F" text-anchor="middle">等栅栏 · 禁覆写 M_A</text>
+
+  <!-- Rank B local fill -->
+  <rect x="526" y="348" width="12" height="26" rx="2" fill="#FDF3EE" stroke="#D97757" stroke-width="1.1"/>
+  <text x="546" y="365" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" fill="#655F58">补重复槽</text>
+
+  <!-- Barrier 2 -->
+  <line x1="46" y1="396" x2="592" y2="396" stroke="#B04A3F" stroke-width="2" stroke-dasharray="6 3"/>
+  <rect x="242" y="385" width="152" height="22" rx="3" fill="#FBECEB" stroke="#B04A3F" stroke-width="1.1"/>
+  <text x="318" y="400" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#B04A3F" text-anchor="middle">栅栏 2 · sync（防 WAR）</text>
+
+  <!-- Phase 3: Layer l+1 Safe Mirror Overwrite -->
+  <line x1="104" y1="436" x2="232" y2="436" stroke="#655F58" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-s)"/>
+  <text x="170" y="429" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#655F58" text-anchor="middle">Layer l+1 覆写</text>
+
+  <line x1="532" y1="436" x2="404" y2="436" stroke="#655F58" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-s)"/>
+  <text x="466" y="429" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#655F58" text-anchor="middle">Layer l+1 覆写</text>
+
+  <!-- ==================== RIGHT PANEL: Transport Comparison ==================== -->
+  <!-- Card 1: NVIDIA SM100 GPU IPC -->
+  <rect x="624" y="76" width="308" height="178" rx="5" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.4"/>
+  <rect x="624" y="76" width="308" height="28" rx="5" fill="#F2F5EE"/>
+  <text x="638" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#788C5D">B1. NVIDIA SM100 · GPU IPC</text>
+
+  <rect x="638" y="122" width="70" height="30" rx="3" fill="#FAF9F5" stroke="#C8C1B4"/>
+  <text x="673" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#141413" text-anchor="middle">W[dst]</text>
+
+  <line x1="806" y1="137" x2="714" y2="137" stroke="#788C5D" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="760" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#788C5D" text-anchor="middle">NVLink 映射</text>
+
+  <rect x="810" y="122" width="108" height="30" rx="3" fill="#F2F5EE" stroke="#788C5D"/>
+  <text x="864" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">peer_mirror</text>
+
+  <text x="638" y="180" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#141413">• <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#655F58">symm_mem.rendezvous</tspan> 直映</text>
+  <text x="638" y="205" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#141413">• 同流 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#655F58">copy_ + dist.barrier</tspan></text>
+  <text x="638" y="230" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#655F58">• 跨机退回 NCCL batched P2P</text>
+
+  <!-- Card 2: Ascend 950DT SHMEM UDMA -->
+  <rect x="624" y="272" width="308" height="208" rx="5" fill="#FFFFFF" stroke="#D97757" stroke-width="1.5"/>
+  <rect x="624" y="272" width="308" height="28" rx="5" fill="#FDF3EE"/>
+  <text x="638" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#D97757">B2. Ascend 950DT · UDMA GET</text>
+
+  <rect x="638" y="316" width="66" height="30" rx="3" fill="#FAF9F5" stroke="#C8C1B4"/>
+  <text x="671" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#141413" text-anchor="middle">W[dst]</text>
+
+  <line x1="774" y1="331" x2="710" y2="331" stroke="#D97757" stroke-width="1.8" marker-end="url(#arr-c)"/>
+  <text x="742" y="323" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="#D97757" text-anchor="middle">UDMA</text>
+
+  <rect x="778" y="316" width="140" height="30" rx="3" fill="#FDF3EE" stroke="#D97757"/>
+  <text x="848" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" fill="#141413" text-anchor="middle">remote_heap + Δ</text>
+
+  <text x="638" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" fill="#655F58">Δ = src − local_heap（独立堆 VA）</text>
+  <text x="638" y="394" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.8" fill="#141413">专用远端流重叠 + 流内设备 barrier</text>
+
+  <!-- QP Topology Split -->
+  <rect x="638" y="410" width="134" height="52" rx="4" fill="#FAF9F5" stroke="#D97757" stroke-width="1.1"/>
+  <text x="705" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#D97757" text-anchor="middle">≤8 卡 · 4 QP</text>
+  <text x="705" y="449" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#655F58" text-anchor="middle">Layer 0/1 Mesh</text>
+
+  <rect x="782" y="410" width="136" height="52" rx="4" fill="#FAF9F5" stroke="#655F58" stroke-width="1.1"/>
+  <text x="850" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#141413" text-anchor="middle">&gt;8 卡 · 1 QP</text>
+  <text x="850" y="449" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#655F58" text-anchor="middle">CLOS 多 peer 并行</text>
+</svg>

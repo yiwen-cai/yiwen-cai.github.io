@@ -9,6 +9,8 @@ showTableOfContents = true
 +++
 
 > 本文面向了解 KV Cache、连续批处理和 GPU 异步执行的推理系统开发者。源码依据固定在 DeepInfer 的 [`a679bb86ce36e883a98a97733492b686e5b9a08e`](https://github.com/deepseek-ai/DeepInfer/tree/a679bb86ce36e883a98a97733492b686e5b9a08e)。生产部署信息单独引用仓库 Q&A，不把它等同于完整开源实现。本文是源码与设计分析，不包含 GPU 性能实测，也不承诺相关机制能直接迁移到其他框架。
+>
+> **2026-12-01（[`70081482`](https://github.com/deepseek-ai/DeepInfer/tree/700814822b63fd04b73146b7deb346380cd90351)）主线演进注脚**：正文保留原锚定快照不变，后续主线有两处与本文直接相关的演进——① ZOS 异步重叠已从 Decode 扩展至 **Prefill + Decode** 全阶段（在途 Prefill 须先 flush 再 abort）；② 附录 B 中的 `DEEPINFER_BATCH_INVARIANT=1` 与确定性采样已解除 `NVIDIA only` 限制，同步支持 Ascend 950DT（关闭 `MTP_VARLEN` 与固定 `seq_seed` 的契约不变）。完整拆解见收官下篇 [《把尾巴税、跨卡通信与权重重排压进热路径：从 DeepInfer 12/01 更新看推理系统的四道边界》](/notes/llm-inference/deepinfer-tail-cp-eplb-hotpath/)。
 
 阅读推理引擎时，很容易把注意力集中在最显眼的部分：注意力算子、低精度矩阵乘法、通信库，以及某种新的推测解码策略。它们当然重要，但仅仅列出这些组件，仍然解释不了一个请求为什么能更早完成。
 

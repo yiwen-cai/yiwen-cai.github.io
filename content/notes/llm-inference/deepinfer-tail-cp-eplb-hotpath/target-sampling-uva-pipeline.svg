@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="445" viewBox="0 0 960 445" role="img" aria-labelledby="title desc">
+  <title id="title">Decode 目标采样单图捕获与三内存域张量轮廓</title>
+  <desc id="desc">展示 Decode 目标采样与投机验证在 CPU Pinned UVA、Graph 共享临时池与 GPU 持久交接面三个内存域间的张量膨胀与坍缩流程。</desc>
+  <defs>
+    <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#788C5D"/>
+    </marker>
+    <marker id="arr-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D97757"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B04A3F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="445" fill="#FAF9F5"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#655F58">01 / TARGET SAMPLING GRAPH &amp; UVA</text>
+  <text x="28" y="60" font-family="Georgia, Songti SC, serif" font-size="22" fill="#141413">三内存域流水与张量“膨胀 → 坍缩”</text>
+
+  <!-- Swimlane 1: CPU Pinned (UVA) -->
+  <rect x="24" y="76" width="912" height="72" rx="5" fill="#FAF3F1" stroke="#DFC0BC" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="36" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#B04A3F">CPU PINNED · UVA 零拷贝</text>
+
+  <rect x="132" y="102" width="276" height="36" rx="4" fill="#FFFFFF" stroke="#B04A3F" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="270" y="124" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">SoMaskBuffer（0–1.48 MiB 实读）</text>
+
+  <rect x="614" y="102" width="204" height="36" rx="4" fill="#FFFFFF" stroke="#B04A3F" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="716" y="124" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">Pinned 输出（~3.8 KiB）</text>
+
+  <rect x="836" y="102" width="88" height="36" rx="4" fill="#FBECEB" stroke="#B04A3F" stroke-width="1.4"/>
+  <text x="880" y="124" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#B04A3F" text-anchor="middle">双向栅栏</text>
+
+  <!-- Swimlane 2: GPU Same-Stream -->
+  <rect x="24" y="162" width="912" height="174" rx="5" fill="#FFFFFF" stroke="#D8D2C8" stroke-width="1.2"/>
+  <text x="36" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#655F58">GPU 同流 · Main → Target Sampling → DFlash</text>
+
+  <!-- Graph Boundary -->
+  <rect x="218" y="190" width="606" height="136" rx="6" fill="#FAF9F5" stroke="#D97757" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="466" y="180" width="228" height="20" rx="3" fill="#D97757"/>
+  <text x="580" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">CUDA Graph 共享池（新增常驻 0）</text>
+
+  <!-- S0: Gather -->
+  <rect x="34" y="208" width="80" height="106" rx="4" fill="#FDF3EE" stroke="#D97757" stroke-width="1.3"/>
+  <text x="74" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">0. Gather</text>
+  <rect x="48" y="240" width="52" height="30" rx="2" fill="#FFFFFF" stroke="#D97757" stroke-width="1.1"/>
+  <line x1="48" y1="255" x2="100" y2="255" stroke="#D97757" stroke-width="0.6" opacity="0.5"/>
+  <line x1="74" y1="240" x2="74" y2="270" stroke="#D97757" stroke-width="0.6" opacity="0.5"/>
+  <text x="74" y="289" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[Q, H]</text>
+  <text x="74" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#D97757" text-anchor="middle">5.25 MiB</text>
+
+  <!-- S1: Prepare -->
+  <rect x="124" y="208" width="82" height="106" rx="4" fill="#FDF3EE" stroke="#D97757" stroke-width="1.3"/>
+  <text x="165" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">1. 展开控制</text>
+  <rect x="137" y="246" width="12" height="20" rx="1.5" fill="#FFFFFF" stroke="#D97757" stroke-width="1"/>
+  <line x1="152" y1="256" x2="165" y2="256" stroke="#D97757" stroke-width="1.2" marker-end="url(#arr-clay)"/>
+  <rect x="170" y="239" width="12" height="32" rx="1.5" fill="#FFFFFF" stroke="#D97757" stroke-width="1"/>
+  <rect x="185" y="239" width="10" height="32" rx="1.5" fill="#FBECEB" stroke="#B04A3F" stroke-width="1" stroke-dasharray="2 1"/>
+  <text x="165" y="289" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[R] → [Q]</text>
+  <text x="165" y="304" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#655F58" text-anchor="middle">补中性 Pad</text>
+
+  <!-- S2: LM Head (PEAK) -->
+  <rect x="230" y="208" width="108" height="108" rx="4" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.6"/>
+  <text x="284" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">2. 词表投影</text>
+  <rect x="240" y="238" width="88" height="36" rx="2" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.3"/>
+  <line x1="240" y1="250" x2="328" y2="250" stroke="#788C5D" stroke-width="0.6" opacity="0.5"/>
+  <line x1="240" y1="262" x2="328" y2="262" stroke="#788C5D" stroke-width="0.6" opacity="0.5"/>
+  <line x1="262" y1="238" x2="262" y2="274" stroke="#788C5D" stroke-width="0.6" opacity="0.5"/>
+  <line x1="284" y1="238" x2="284" y2="274" stroke="#788C5D" stroke-width="0.6" opacity="0.5"/>
+  <line x1="306" y1="238" x2="306" y2="274" stroke="#788C5D" stroke-width="0.6" opacity="0.5"/>
+  <text x="284" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[Q, 129k]</text>
+  <text x="284" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#788C5D" text-anchor="middle">189.4 MiB</text>
+
+  <!-- S3: Bitmask -->
+  <rect x="348" y="208" width="86" height="108" rx="4" fill="#FFFFFF" stroke="#B04A3F" stroke-width="1.3"/>
+  <text x="391" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">3. 掩码</text>
+  <rect x="358" y="238" width="66" height="36" rx="2" fill="#F2F5EE" stroke="#788C5D" stroke-width="1"/>
+  <rect x="358" y="246" width="66" height="8" fill="#B04A3F" opacity="0.26"/>
+  <rect x="358" y="262" width="66" height="8" fill="#B04A3F" opacity="0.26"/>
+  <text x="391" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[Q, V] 原地</text>
+  <text x="391" y="307" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#B04A3F" text-anchor="middle">按活跃行读</text>
+
+  <!-- S4: Top-K -->
+  <rect x="444" y="208" width="84" height="108" rx="4" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.3"/>
+  <text x="486" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">4. Top-K</text>
+  <rect x="466" y="238" width="40" height="36" rx="2" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.1"/>
+  <line x1="466" y1="250" x2="506" y2="250" stroke="#788C5D" stroke-width="0.6"/>
+  <line x1="466" y1="262" x2="506" y2="262" stroke="#788C5D" stroke-width="0.6"/>
+  <text x="486" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[Q, K]</text>
+  <text x="486" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#788C5D" text-anchor="middle">6.0 MiB</text>
+
+  <!-- S5: Sample + Verify -->
+  <rect x="538" y="208" width="84" height="108" rx="4" fill="#F2F5EE" stroke="#788C5D" stroke-width="1.3"/>
+  <text x="580" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">5. 采样验证</text>
+  <rect x="556" y="238" width="11" height="36" rx="1.5" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.1"/>
+  <rect x="574" y="238" width="11" height="36" rx="1.5" fill="#FDF3EE" stroke="#D97757" stroke-width="1.1"/>
+  <rect x="592" y="238" width="11" height="36" rx="1.5" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.1"/>
+  <text x="580" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[Q]</text>
+  <text x="580" y="307" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#788C5D" text-anchor="middle">释放 logits</text>
+
+  <!-- S6: Prefix Accept -->
+  <rect x="632" y="208" width="84" height="108" rx="4" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.3"/>
+  <text x="674" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">6. 前缀裁决</text>
+  <rect x="644" y="248" width="13" height="14" rx="2" fill="#F2F5EE" stroke="#788C5D"/>
+  <rect x="660" y="248" width="13" height="14" rx="2" fill="#F2F5EE" stroke="#788C5D"/>
+  <rect x="676" y="248" width="13" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F"/>
+  <rect x="692" y="248" width="13" height="14" rx="2" fill="#EFECE4" stroke="#C8C1B4" stroke-dasharray="2 1"/>
+  <text x="674" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">eff_acc[Q]</text>
+  <text x="674" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#B04A3F" text-anchor="middle">→ conf[S]</text>
+
+  <!-- S7: Finalize -->
+  <rect x="726" y="208" width="86" height="108" rx="4" fill="#FFFFFF" stroke="#B04A3F" stroke-width="1.4"/>
+  <text x="769" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">7. 双轨落盘</text>
+  <rect x="740" y="240" width="58" height="14" rx="2" fill="#FBECEB" stroke="#B04A3F" stroke-dasharray="2 1"/>
+  <text x="769" y="251" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#B04A3F" text-anchor="middle">→ CPU</text>
+  <rect x="740" y="259" width="58" height="14" rx="2" fill="#FDF3EE" stroke="#D97757"/>
+  <text x="769" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#D97757" text-anchor="middle">→ GPU</text>
+  <text x="769" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#141413" text-anchor="middle">[B] + [Q]</text>
+  <text x="769" y="307" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#B04A3F" text-anchor="middle">零 D2H</text>
+
+  <!-- S8: External Event -->
+  <rect x="836" y="208" width="88" height="106" rx="4" fill="#FBECEB" stroke="#B04A3F" stroke-width="1.6"/>
+  <text x="880" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#B04A3F" text-anchor="middle">8. 图外事件</text>
+  <circle cx="880" cy="256" r="14" fill="#FFFFFF" stroke="#B04A3F" stroke-width="1.5"/>
+  <polyline points="880,248 880,256 886,260" fill="none" stroke="#B04A3F" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="880" y="291" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#B04A3F" text-anchor="middle">replay_done</text>
+  <text x="880" y="305" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#655F58" text-anchor="middle">图外记录</text>
+
+  <!-- Horizontal arrows -->
+  <line x1="114" y1="256" x2="122" y2="256" stroke="#D97757" stroke-width="1.5" marker-end="url(#arr-clay)"/>
+  <line x1="206" y1="256" x2="228" y2="256" stroke="#D97757" stroke-width="1.5" marker-end="url(#arr-clay)"/>
+  <line x1="338" y1="256" x2="346" y2="256" stroke="#788C5D" stroke-width="1.5" marker-end="url(#arr-olive)"/>
+  <line x1="434" y1="256" x2="442" y2="256" stroke="#788C5D" stroke-width="1.5" marker-end="url(#arr-olive)"/>
+  <line x1="528" y1="256" x2="536" y2="256" stroke="#788C5D" stroke-width="1.5" marker-end="url(#arr-olive)"/>
+  <line x1="622" y1="256" x2="630" y2="256" stroke="#788C5D" stroke-width="1.5" marker-end="url(#arr-olive)"/>
+  <line x1="716" y1="256" x2="724" y2="256" stroke="#788C5D" stroke-width="1.5" marker-end="url(#arr-olive)"/>
+  <line x1="812" y1="256" x2="834" y2="256" stroke="#B04A3F" stroke-width="1.5" marker-end="url(#arr-rust)"/>
+
+  <!-- UVA dashed vertical arrows -->
+  <line x1="165" y1="138" x2="165" y2="204" stroke="#B04A3F" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-rust)"/>
+  <line x1="391" y1="138" x2="391" y2="204" stroke="#B04A3F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-rust)"/>
+  <line x1="674" y1="208" x2="674" y2="142" stroke="#B04A3F" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-rust)"/>
+  <line x1="769" y1="208" x2="769" y2="142" stroke="#B04A3F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-rust)"/>
+  <line x1="880" y1="208" x2="880" y2="142" stroke="#B04A3F" stroke-width="1.6" marker-end="url(#arr-rust)"/>
+
+  <!-- Swimlane 3: Persistent GPU State -->
+  <rect x="24" y="348" width="912" height="52" rx="5" fill="#EFECE4" stroke="#C8C1B4" stroke-width="1.2"/>
+  <text x="36" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">GPU 持久交接面</text>
+
+  <rect x="444" y="360" width="252" height="28" rx="3" fill="#FFFFFF" stroke="#D97757" stroke-width="1.1"/>
+  <text x="570" y="378" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413" text-anchor="middle">MTP 草稿池（token / logprob / conf）</text>
+  <line x1="486" y1="360" x2="486" y2="320" stroke="#D97757" stroke-width="1.3" marker-end="url(#arr-clay)"/>
+  <line x1="674" y1="360" x2="674" y2="320" stroke="#D97757" stroke-width="1.3" marker-end="url(#arr-clay)"/>
+
+  <rect x="716" y="360" width="208" height="28" rx="3" fill="#FFFFFF" stroke="#D97757" stroke-width="1.2"/>
+  <text x="820" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#141413" text-anchor="middle">sampled / offset → DFlash</text>
+  <line x1="769" y1="316" x2="769" y2="356" stroke="#D97757" stroke-width="1.5" marker-end="url(#arr-clay)"/>
+
+  <!-- Compact Legend -->
+  <rect x="28" y="418" width="11" height="11" fill="#788C5D"/>
+  <text x="45" y="428" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413">Graph 共享临时池</text>
+  <rect x="174" y="418" width="11" height="11" fill="#D97757"/>
+  <text x="191" y="428" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413">GPU 持久交接</text>
+  <rect x="302" y="418" width="11" height="11" fill="#B04A3F"/>
+  <text x="319" y="428" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#141413">Pinned CPU (UVA)</text>
+  <text x="932" y="428" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#655F58" text-anchor="end">B=64 · S=5 (Q=384) · V=129k · K=2048</text>
+</svg>

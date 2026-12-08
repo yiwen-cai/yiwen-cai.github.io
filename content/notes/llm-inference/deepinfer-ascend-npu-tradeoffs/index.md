@@ -13,6 +13,8 @@ showTableOfContents = true
 > 本文承接上篇 [《推理引擎的三本账：从 DeepInfer 看状态、时间与确定性》](/notes/llm-inference/deepinfer-three-ledgers/)，从引擎调度层下沉到 NPU 算子与通信层。
 >
 > **源码与验证边界**：全文分析固定在四组公开仓库快照——[`DeepInfer@a679bb86`](https://github.com/deepseek-ai/DeepInfer/tree/a679bb86ce36e883a98a97733492b686e5b9a08e)、[`FlashMLA@2e5429fc`](https://github.com/deepseek-ai/FlashMLA/tree/2e5429fc5653bab6e081f09477126f731882a6a9)、[`DeepGEMM-Ascend@3a353262`](https://github.com/deepseek-ai/DeepGEMM-Ascend/tree/3a35326271b069b8b5bf1a754435acd6cc91575b) 与 [`DeepEP-Ascend@3b25377d`](https://github.com/deepseek-ai/DeepEP-Ascend/tree/3b25377d04b24fc6154698ded78a2bcb2c59afff)。所有容量与周期数字均锚定 **Ascend 950DT**，不可自动泛化至 `910B / 910C` 等其他代际；本文为源码核验与纸面容量/周期估算，**不含自主 NPU 硬件实测**。文中引用的吞吐与带宽数字均来自仓库文档在特定单算子基准（如冷 L2、16K 大包或非公开 PoC HDK）下的报告，不等同于商用端到端（E2E）验收。
+>
+> **2026-12-01（[`70081482`](https://github.com/deepseek-ai/DeepInfer/tree/700814822b63fd04b73146b7deb346380cd90351)）主线演进注脚**：正文保留原锚定快照与硬件约束推演不变，后续主线对昇腾 950DT 的演进包括——① 软件底座升至 CANN 9.3 + `torch-npu 2.13.0` + `aarch64` 宿主机，补齐融合注意力（含 `head128`）、FP8 einsum 输出、Mega Gate / Mega-MHC、原生 `DeepSelect`、`1 GiB` 大页 KV 分配与 SHMEM UDMA EPLB 搬运；② 直接印证本文第 5.3 节算出的 $P$ 倍显存膨胀账：12/01 在 YOCO `compact` Prefill 路径上专门为 NPU 强制开启 `do_cpu_sync = True`，以微小同步延迟规避大 batch 预分配 OOM。完整拆解见收官下篇 [《把尾巴税、跨卡通信与权重重排压进热路径：从 DeepInfer 12/01 更新看推理系统的四道边界》](/notes/llm-inference/deepinfer-tail-cp-eplb-hotpath/)。
 
 把一套成熟的 GPU 推理算子栈搬到昇腾 NPU 上，最容易踩的坑不是“语法不熟”，而是**把 GPU SM 的默认直觉当成了普适物理规律**。
 
