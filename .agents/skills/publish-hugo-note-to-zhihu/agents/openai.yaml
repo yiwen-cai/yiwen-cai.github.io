@@ -1,0 +1,4 @@
+interface:
+  display_name: "发布笔记到知乎"
+  short_description: "将 Hugo 博客笔记导出为知乎文章，包括格式转换、清理、封面生成和验证"
+  default_prompt: "发布这篇笔记到知乎"

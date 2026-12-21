@@ -1,0 +1,3 @@
+{
+  "install": "git submodule update --init --recursive && (command -v hugo >/dev/null 2>&1 && hugo version | grep -q '0\\.164\\.0.*extended' || (curl -fsSL -o /tmp/hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_linux-amd64.deb && sudo dpkg -i /tmp/hugo.deb && rm -f /tmp/hugo.deb))"
+}

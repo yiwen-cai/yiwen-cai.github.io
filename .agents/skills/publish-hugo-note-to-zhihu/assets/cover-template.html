@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 675px; overflow: hidden; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif; }
+
+  .cover {
+    position: relative;
+    width: 1200px; height: 675px;
+    background: linear-gradient(135deg, #fafbfc 0%, #f1f5f9 100%);
+  }
+
+  .noise-zone {
+    position: absolute;
+    left: 60px; top: 100px;
+    width: 400px; height: 475px;
+    overflow: hidden;
+  }
+
+  .order-zone {
+    position: absolute;
+    right: 60px; top: 100px;
+    width: 400px; height: 475px;
+    background:
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.08) 0%, transparent 32%),
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.22) 14%, transparent 14.5%),
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.18) 26%, transparent 26.5%),
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.14) 38%, transparent 38.5%),
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.10) 50%, transparent 50.5%),
+      radial-gradient(circle at center, rgba(249, 115, 22, 0.06) 0%, transparent 70%);
+    border-radius: 4px;
+  }
+
+  .arrow-zone {
+    position: absolute;
+    left: 460px; top: 100px;
+    width: 280px; height: 475px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow {
+    width: 200px; height: 64px;
+    fill: #3b82f6;
+    filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.25));
+  }
+
+  .series {
+    position: absolute;
+    top: 44px; left: 0; right: 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    color: #64748b;
+  }
+
+  .title-cn {
+    position: absolute;
+    bottom: 110px; left: 0; right: 0;
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    color: #1e293b;
+  }
+
+  .chapter {
+    position: absolute;
+    bottom: 48px; left: 0; right: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+
+  .formula {
+    position: absolute;
+    bottom: 76px; left: 0; right: 0;
+    text-align: center;
+    font-size: 24px;
+    font-style: italic;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3b82f6;
+  }
+  .formula .sub {
+    font-size: 0.5em;
+    vertical-align: -0.3em;
+    font-style: normal;
+  }
+
+  .label {
+    position: absolute;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  .label-noise { left: 140px; bottom: 140px; }
+  .label-data { right: 140px; bottom: 140px; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="noise-zone">
+      <canvas id="noise" width="400" height="475"></canvas>
+    </div>
+    <div class="order-zone"></div>
+    <div class="arrow-zone">
+      <svg class="arrow" viewBox="0 0 200 64" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,18 140,18 140,0 200,32 140,64 140,46 0,46"/>
+      </svg>
+    </div>
+    <div class="series">MIT 6.S184 · 扩散模型与流匹配课程笔记</div>
+    <div class="formula">z ∼ p<span class="sub">data</span></div>
+    <div class="title-cn">生成建模即采样</div>
+    <div class="chapter">CHAPTER 01 · From Noise to Data</div>
+    <div class="label label-noise">Noise</div>
+    <div class="label label-data">Data</div>
+  </div>
+  <script>
+    const canvas = document.getElementById('noise');
+    const ctx = canvas.getContext('2d');
+    // 稀疏噪点，浅灰色
+    for (let i = 0; i < 3500; i++) {
+      const x = Math.random() * 400;
+      const y = Math.random() * 475;
+      const size = 1.2 + Math.random() * 2;
+      const gray = 100 + Math.random() * 80;
+      const alpha = 0.35 + Math.random() * 0.45;
+      ctx.fillStyle = `rgba(${gray}, ${gray}, ${gray}, ${alpha})`;
+      ctx.fillRect(x, y, size, size);
+    }
+  </script>
+</body>
+</html>

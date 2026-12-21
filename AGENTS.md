@@ -95,7 +95,7 @@ showReadingTime = false
 
 ## 发布笔记
 
-有专门的流程文档：`.claude/skills/publish-note/SKILL.md`（Claude Code 里注册为 `publish-note` skill，其他工具直接当 checklist 读）。用户说「发布这篇笔记」「把 XX 笔记上线」时走它。核心步骤：源文件常是 Obsidian 笔记，要清理残留（YAML→TOML、删 `[[双链]]` 和本地路径、删 PPT 痕迹）→ 选分类和 slug → 补 `{{< katex >}}` → 干净构建验证 → `grep -cE '\[\[|Slide [0-9]|配色|\.pptx' <文件>` 应为 0 → commit + push。
+有专门的流程文档：`docs/agent-skills/publish-note/SKILL.md`（由本项目 AGENTS.md 按需路由，各工具均可读取）。用户说「发布这篇笔记」「把 XX 笔记上线」时走它。核心步骤：源文件常是 Obsidian 笔记，要清理残留（YAML→TOML、删 `[[双链]]` 和本地路径、删 PPT 痕迹）→ 选分类和 slug → 补 `{{< katex >}}` → 干净构建验证 → `grep -cE '\[\[|Slide [0-9]|配色|\.pptx' <文件>` 应为 0 → commit + push。
 
 ## Git 约定
 
@@ -108,3 +108,9 @@ showReadingTime = false
 - `personal-website-requirements.md`、`personal-website-template-research.md` — 站点需求与主题选型的调研记录，`custom.css` 的设计依据出自后者。改视觉风格前值得先读。
 - `memory-bank/` — 早期 Roo Code / Cline 工作流留下的目录，除 `user-profile.md` 外基本还是模板占位内容，不要当作可信上下文。
 - `.clinerules-*` — 同样是 Roo Code 模式配置遗留，与当前工作流无关，除非用户明确提起，否则忽略。
+
+<!-- dotfiles-skill-route:start -->
+## 项目专属工作流
+
+整理、预览或发布博客笔记时，先阅读 [publish-note](docs/agent-skills/publish-note/SKILL.md)。仅在该场景加载，保留本文件其他项目约定。
+<!-- dotfiles-skill-route:end -->
